@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 64 64' aria-hidden='true'%3E%3Cdefs%3E%3ClinearGradient id='mlg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300d2ff'/%3E%3Cstop offset='.45' stop-color='%230000ff'/%3E%3Cstop offset='1' stop-color='%235e1ad5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 2L62 32 32 62 2 32z' fill='url(%23mlg)'/%3E%3Cpath d='M32 12L52 32 32 52 12 32z' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='M32 21L43 32 32 43 21 32z' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='M32 28L36 32 32 36 28 32z' fill='%23fff'/%3E%3C/svg%3E">
+<title>مُعين — منصة شكاوى مستفيدي الاتصالات</title>
+<meta name="claude:search" content="منصة مُعين: نموذج تدريبي لنظام إلكتروني لإدارة شكاوى المستفيدين ضد مقدمي خدمات الاتصالات، يعمل بالكامل في المتصفح ببيانات افتراضية. فيه بوابة للمستفيد لتقديم الشكوى ومتابعتها، ومساحة عمل للفرز والباحثين، وصفحة للجنة القرار ومتابعة التنفيذ، ولوحة مؤشرات وخريطة للشكاوى الجماعية وسجل تدقيق مرتبط بالبصمات. واجهة عربية بألوان زرقاء مخضرة داكنة تشبه بوابات الخدمات الحكومية.">
+<style>
+@font-face{font-family:Readex;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5.0.8/files/readex-pro-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:Readex;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5.0.8/files/readex-pro-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF}
+@font-face{font-family:Readex;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5.0.8/files/readex-pro-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:Readex;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5.0.8/files/readex-pro-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF}
+@font-face{font-family:Readex;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5.0.8/files/readex-pro-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:Readex;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5.0.8/files/readex-pro-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF}
+@font-face{font-family:Readex;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5.0.8/files/readex-pro-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:Readex;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/readex-pro@5.0.8/files/readex-pro-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#100c1d);--soft:light-dark(#f7f4fd,#171127);--card:light-dark(#ffffff,#1b1530);--ink:light-dark(#1b1530,#efeaff);--mute:light-dark(#655d7a,#b3abc9);
+--line:light-dark(#e7e2f1,#2e2647);--pri:light-dark(#5e1ad5,#b69bff);--pri-d:light-dark(#4a12ad,#cdb9ff);--on:light-dark(#ffffff,#100c1d);--pri2:light-dark(#f1ebfd,#271c45);--deep:#2a0d63;
+--acc:var(--pri);--ok:light-dark(#137a46,#5fd39a);--okbg:light-dark(#e3f5ea,#123222);--warn:light-dark(#975a00,#ffc266);--warnbg:light-dark(#fff4dd,#3a2c12);--bad:light-dark(#c0262d,#ff8b84);--badbg:light-dark(#fdeaea,#3d1c1a);--sh:0 1px 2px #1b15300a,0 6px 20px #1b153008}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Readex,"Segoe UI",Tahoma,"DejaVu Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;margin:0 0 .5em;font-weight:600}h1{font-size:clamp(26px,3.2vw,36px)}h2{font-size:22px}h3{font-size:18px}
+a{color:var(--pri)}pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:13px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+/* ===== Layout chrome (inspired by cst.gov.sa: thin gov bar, white header, floating a11y button, feedback band, 4-column footer) ===== */
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:99;background:var(--pri);color:var(--on);padding:10px 16px;border-radius:10px;text-decoration:none}.skip:focus{top:8px}
+.govbar{background:var(--soft);color:var(--mute);font-size:13px;padding:6px 24px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.govbar .flag{width:18px;height:12px;border-radius:2px;background:var(--pri)}
+.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;box-shadow:0 2px 10px #1b153008}
+.top .in{max-width:1320px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 24px;flex-wrap:wrap;position:relative}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);padding-inline-end:18px;border-inline-end:1px solid var(--line)}
+.brand .bt b{display:block;font-size:20px;line-height:1.2;color:var(--pri)}.brand .bt small{display:block;font-size:12px;color:var(--mute)}
+.topnav{display:flex;gap:4px;flex-wrap:wrap}.topnav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:10px;font-size:16px;position:relative;min-height:44px;display:inline-flex;align-items:center}
+.topnav a:hover{color:var(--pri)}.topnav a.on{color:var(--pri);font-weight:600}.topnav a.on::after{content:'';position:absolute;inset-inline:12px;bottom:2px;height:3px;border-radius:3px;background:var(--pri)}
+.top .sp{flex:1}
+.tbtn{position:relative;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;min-width:46px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;font-size:15px}.tbtn:hover{border-color:var(--pri);color:var(--pri)}
+.tbtn b{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--bad);color:#fff;border-radius:99px;font-size:11px;padding:1px 6px}
+.acct{display:flex;gap:8px;align-items:center}.chipuser{display:flex;align-items:center;gap:10px;padding:4px 6px 4px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;line-height:1.3}.chipuser i{width:34px;height:34px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font-style:normal;font-weight:700}
+.shell{max-width:1320px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding:28px 24px 48px;min-height:60vh}
+.shell.public{grid-template-columns:minmax(0,1fr)}.shell.public .side{display:none}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}.top .in{padding:10px 16px;gap:10px}.brand{border:0;padding:0}.topnav{order:5;width:100%;overflow-x:auto;flex-wrap:nowrap}.topnav a{white-space:nowrap}}
+nav.side{display:flex;flex-direction:column;gap:4px;align-self:start;position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+@media(max-width:900px){nav.side{flex-direction:row;overflow-x:auto;position:static;padding:6px}nav.side .who{display:none}nav.side a{flex:none}}
+nav.side a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink);white-space:nowrap;min-height:46px;font-size:16px}
+nav.side a svg{flex:none;width:20px;height:20px;color:var(--mute)}nav.side a:hover{background:var(--soft)}
+nav.side a.on{background:var(--pri2);color:var(--pri);font-weight:600;box-shadow:inset -3px 0 0 var(--pri)}nav.side a.on svg{color:var(--pri)}
+nav.side .who{font-size:14px;color:var(--mute);padding:8px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:6px;line-height:1.5}nav.side .who b{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.a11yfab{position:fixed;inset-inline-end:20px;bottom:20px;z-index:45;width:58px;height:58px;border-radius:16px;border:0;background:var(--pri);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px #5e1ad555}
+.a11y{position:fixed;inset-inline-end:20px;bottom:90px;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 120px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 40px #1b153033;z-index:46}
+.a11yg{display:grid;gap:8px;margin-top:8px}.lbl{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}.seg button{flex:1;min-height:46px;background:var(--card);border:0;border-inline-start:1px solid var(--line);cursor:pointer;font-size:17px}.seg button:first-child{border:0}.seg button[aria-pressed=true]{background:var(--pri);color:var(--on)}
+.tog{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;text-align:start;font-size:16px}
+.tog b{flex:none;width:40px;height:24px;border-radius:99px;background:var(--line);position:relative}.tog b::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+.tog[aria-pressed=true]{border-color:var(--pri)}.tog[aria-pressed=true] b{background:var(--pri)}.tog[aria-pressed=true] b::after{inset-inline-start:19px}
+.fbband{border-block:1px solid var(--line);background:var(--card)}.fbband .in{max-width:1320px;margin:auto;padding:16px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-start}.fbband .in span{margin-inline-end:auto}
+.foot{background:var(--soft)}.foot .in{max-width:1320px;margin:auto;padding:32px 24px 20px}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}.fcols h3{font-size:16px;margin-bottom:10px}.fcols a{display:block;text-decoration:none;color:var(--mute);font-size:15px;padding:3px 0}.fcols a:hover{color:var(--pri)}.fcols p{margin:0 0 6px}
+.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);margin-top:24px;padding-top:14px;font-size:13px;color:var(--mute)}
+/* a11y modes */
+html.a-hc{--bg:#fff;--soft:#fff;--card:#fff;--ink:#000;--mute:#1a1a1a;--line:#000;--pri:#3a0a99;--pri-d:#2a0570;--pri2:#ece4ff;--on:#fff;--sh:none;color-scheme:light}
+html.a-hc .card,html.a-hc input,html.a-hc select,html.a-hc textarea{border-width:2px}
+html.a-gray{filter:grayscale(1)}
+html.a-sp body{letter-spacing:.02em;word-spacing:.12em;line-height:2}html.a-sp p,html.a-sp li{max-width:65ch}
+html.a-links a,html.a-links button{text-decoration:underline;text-underline-offset:4px}html.a-links :focus-visible{outline:4px solid #ff8a00;outline-offset:3px}
+html.a-calm *,html.a-calm *::before{animation:none!important;transition:none!important}
+/* ===== Base components ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}.g6{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--pri);background:var(--pri);color:var(--on);border-radius:10px;padding:10px 20px;min-height:46px;cursor:pointer;text-decoration:none;font-weight:500}.btn:hover{background:var(--pri-d);border-color:var(--pri-d)}
+.btn.ghost{background:var(--card);color:var(--pri);border-color:var(--line)}.btn.ghost:hover{border-color:var(--pri);background:var(--pri2)}
+.btn.warn{background:var(--pri);border-color:var(--pri)}.btn.sm{min-height:38px;padding:5px 14px;font-size:14px}.btn:disabled{opacity:.5;cursor:not-allowed}
+label{display:block;font-weight:500;margin:16px 0 6px;font-size:15px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;min-height:48px}input:focus,select:focus,textarea:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 4px var(--pri2)}
+textarea{min-height:130px;resize:vertical}
+.hint{font-size:14px;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;font-weight:500;border-radius:99px;padding:3px 12px;background:var(--pri2);color:var(--pri);white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.gray{background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:500;background:var(--soft)}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+.kpi{display:flex;flex-direction:column;gap:2px}.kpi b{font-size:30px;line-height:1.2;font-weight:600;color:var(--pri)}.kpi span{color:var(--ink);font-size:15px}.kpi .hint{font-size:13px}
+.note{border-inline-start:4px solid var(--pri);background:var(--pri2);padding:12px 16px;border-radius:10px;font-size:15px}
+.note.warn{border-color:var(--warn);background:var(--warnbg)}.note.bad{border-color:var(--bad);background:var(--badbg)}.note.ok{border-color:var(--ok);background:var(--okbg)}
+.bar{height:10px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:99px}
+.toast{position:fixed;bottom:24px;inset-inline-start:24px;z-index:60;display:flex;flex-direction:column;gap:8px;max-width:380px}
+.toast div{background:var(--deep);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 6px 24px #0004;animation:up .25s;font-size:15px}
+@keyframes up{from{transform:translateY(10px);opacity:0}}
+.modal{position:fixed;inset:0;background:#1b153088;z-index:50;display:grid;place-items:center;padding:16px}.modal .card{width:min(600px,100%);max-height:90vh;overflow:auto}
+.demo{font-size:13px;color:var(--mute)}
+.mt{margin-top:40px}.mt1{margin-top:14px}.block{display:block;text-decoration:none;color:inherit;margin-bottom:10px}
+.sechead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:40px 0 16px}.sechead h2{color:var(--pri);margin:0;font-size:26px}.sechead p{margin:4px 0 0;color:var(--mute)}.sechead .sp{flex:1}
+.pagehead{margin-bottom:18px}.pagehead p{margin:0;color:var(--mute)}
+/* ===== Home ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4.5vw,56px);overflow:hidden;position:relative}
+.hero h1{font-size:clamp(30px,4vw,46px);font-weight:700;color:var(--ink)}.hero h1 em{font-style:normal;color:var(--pri)}.hero .lead{font-size:18px;color:var(--mute);max-width:56ch}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px}
+.bigact{display:flex;gap:14px;align-items:center;background:var(--pri);color:#fff;border-radius:14px;padding:16px 18px;text-decoration:none;font-weight:600;font-size:18px;min-height:76px}.bigact small{display:block;font-weight:400;font-size:14px;opacity:.85}
+.bigact.alt{background:var(--card);color:var(--pri);border:1.5px solid var(--pri)}.bigact.alt small{color:var(--mute);opacity:1}.bigact svg{flex:none}
+.flow{background:var(--card);box-shadow:var(--sh)}.flow h2{color:var(--pri)}.fs{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.fs:last-child{border:0}
+.fs>b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center}.fs span{display:block;font-size:14px;color:var(--mute)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.svccard{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:220px;transition:border-color .15s,box-shadow .15s}.svccard:hover{border-color:var(--pri);box-shadow:var(--sh)}
+.svccard h3{margin:4px 0 0}.svccard p{margin:0;color:var(--mute);font-size:15px;flex:1}.svccard .go{align-self:flex-end;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--pri)}
+.ic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center}
+.tabsline{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}.tabsline button{background:none;border:0;padding:10px 0;cursor:pointer;color:var(--mute);font-size:16px;border-bottom:3px solid transparent;margin-bottom:-1px;min-height:44px}.tabsline button[aria-selected=true]{color:var(--pri);border-color:var(--pri);font-weight:600}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:8px;background:var(--card)}.faq summary{cursor:pointer;font-weight:500;padding:12px 0;min-height:44px}.faq details[open] summary{color:var(--pri)}.faq details p{margin:0 0 14px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.stats b{display:block;font-size:30px;color:var(--pri);line-height:1.2}.stats span{color:var(--mute);font-size:14px}
+/* ===== Login / portals ===== */
+.portal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px;align-items:start;max-width:1100px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;background:var(--soft);padding:5px;border-radius:12px;border:1px solid var(--line)}.tabs button{flex:1;border:0;background:none;border-radius:9px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:15px}.tabs button[aria-selected=true]{background:var(--card);color:var(--pri);font-weight:600;box-shadow:var(--sh)}
+.note.big{font-size:18px;margin:12px 0}.note.big b{font-size:28px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400}.chk input{width:20px;min-height:20px;accent-color:var(--pri)}
+.demoacc{border:1.5px dashed var(--pri);background:var(--pri2)}.demoacc table{font-size:14px;background:var(--card);border-radius:10px}
+/* ===== Beneficiary ===== */
+.welcome{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-bottom:18px}.welcome h1{margin:0}.welcome p{margin:2px 0 0;color:var(--mute)}
+.avatar{width:60px;height:60px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;flex:none}
+.dashgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}@media(max-width:1000px){.dashgrid{grid-template-columns:minmax(0,1fr)}}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}.task:last-child{border:0}.task .ic{width:40px;height:40px}.task b{display:block}.task span{font-size:14px;color:var(--mute)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.qa a{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:500}.qa a:hover{border-color:var(--pri);color:var(--pri)}.qa a svg{color:var(--pri)}
+.upd{list-style:none;padding:0;margin:0}.upd li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.upd li:last-child{border:0}.upd .hint{display:block;font-size:13px}
+.ccard{text-decoration:none;color:inherit;display:block}.ccard:hover{border-color:var(--pri)}.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.trk{display:flex;list-style:none;padding:0;margin:12px 0 0;gap:0}.trk li{flex:1;text-align:center;font-size:12px;color:var(--mute);position:relative}
+.trk li i{display:block;height:8px;background:var(--line);margin:0 1px 6px;border-radius:4px}.trk li.done i{background:var(--pri)}.trk li.now i{background:var(--pri);box-shadow:0 0 0 3px var(--pri2);height:10px}.trk li.now{color:var(--pri);font-weight:700}
+@media(max-width:600px){.trk span{display:none}.trk li.now span{display:block;position:absolute;white-space:nowrap;inset-inline-start:0}}
+.tl{list-style:none;padding:0;margin:0;border-inline-start:2px solid var(--line)}.tl li{padding:0 14px 14px;position:relative}.tl li::before{content:'';position:absolute;inset-inline-start:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--pri)}
+.files{padding-inline-start:18px;margin:0}.files li{margin-bottom:6px}
+.stars{display:flex;gap:4px}.stars button{font-size:30px;background:none;border:0;color:var(--pri);cursor:pointer;min-width:44px;min-height:44px}
+/* ===== Wizard + AI ===== */
+.newgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}.aside{position:sticky;top:110px}
+@media(max-width:900px){.newgrid{grid-template-columns:minmax(0,1fr)}.aside{position:static}}
+.steps{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 16px;counter-reset:s}.steps li{flex:1;font-size:14px;color:var(--mute);text-align:center}.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;margin:0 auto 6px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-weight:600}
+.steps li.done::before{background:var(--pri);border-color:var(--pri);color:var(--on);content:'✓'}.steps li.now{color:var(--pri);font-weight:600}.steps li.now::before{border-color:var(--pri);color:var(--pri);box-shadow:0 0 0 4px var(--pri2)}
+.errsum{border:2px solid var(--bad);background:var(--badbg);border-radius:12px;padding:14px 18px;margin-bottom:14px}.errsum h2{font-size:17px;color:var(--bad);margin:0 0 6px}.errsum a{color:var(--bad);font-weight:500}
+.field-err{border-color:var(--bad)!important}
+.review dt{color:var(--mute);font-size:14px}.review dd{margin:0 0 10px;font-weight:500}
+.aib{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff;background:var(--pri);border-radius:99px;padding:3px 12px 3px 10px}
+.aibox{border:1.5px solid var(--pri);background:linear-gradient(180deg,var(--pri2),var(--card) 160px);border-radius:16px;padding:20px}
+.aicat{font-size:24px;font-weight:700;color:var(--pri);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.aicat span{font-size:14px;color:#fff;background:var(--pri);border-radius:99px;padding:0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:2px 10px}.chip.k{border:1px dashed var(--pri);color:var(--pri);background:var(--pri2)}
+.meter{display:flex;gap:4px;margin:8px 0}.meter i{flex:1;height:8px;border-radius:99px;background:var(--line)}.meter i.on{background:var(--pri)}
+.chk2{list-style:none;padding:0;margin:0;font-size:15px}.chk2 li{display:flex;gap:8px;align-items:center;padding:3px 0}.chk2 li b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none;background:var(--soft);border:1px solid var(--line);color:var(--mute)}.chk2 li.ok b{background:var(--pri);border-color:var(--pri);color:#fff}
+.simc{border-top:1px solid var(--line);padding:8px 0;font-size:15px}
+mark.kw{background:var(--pri2);color:var(--pri);border-radius:4px;padding:0 3px;font-weight:600}
+.mini{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px;align-items:center;font-size:13px;margin:6px 0}.mini.wide{grid-template-columns:minmax(0,12em) minmax(0,1fr) 3em;font-size:14px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pri);color:var(--on);font-size:14px;margin-inline-end:6px}
+/* ===== Staff ===== */
+.warnc{border-color:var(--warn);background:var(--warnbg)}.okc{border-color:var(--ok)}.badc{border-color:var(--bad);background:var(--badbg)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;align-items:center}
+.casegrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:14px}@media(max-width:1000px){.casegrid{grid-template-columns:minmax(0,1fr)}}
+.act{border:2px solid var(--pri)}.req{border-top:1px solid var(--line);padding:10px 0}.req.unread{background:var(--pri2);padding:10px;border-radius:8px;margin-bottom:6px}
+.pre{white-space:pre-line;font-size:14px}.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}.dl dt{color:var(--mute);font-size:14px}.dl dd{margin:0}
+fieldset{border:1px solid var(--line);border-radius:10px}.arow{margin-bottom:8px}
+.chart{width:100%;display:block}
+.radargrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:900px){.radargrid{grid-template-columns:minmax(0,1fr)}}
+.map{width:100%;max-height:640px;display:block}.incc{border-color:var(--bad)}
+.speak{display:inline-flex;gap:6px;align-items:center}
+[hidden]{display:none!important}
+.g2x{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.topnav a{flex:none}.welcome .sp{min-width:200px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+@media(max-width:600px){.g4,.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:24px}.chipuser span{display:none}.chipuser{padding:4px}.govbar{font-size:12px;padding:6px 16px}}
+.topnav a.navlogin{background:var(--pri);color:var(--on);font-weight:600;gap:8px;padding:10px 18px;margin-inline-end:8px}.topnav a.navlogin:hover{background:var(--pri-d);color:var(--on)}
+.mywork{margin:14px 0;background:var(--soft)}.mywork .kpi b{font-size:26px}
+.hero2{padding:8px 0 4px}.hero2 h1{font-size:clamp(28px,3.6vw,42px);font-weight:700;max-width:24ch}.hero2 h1 em{font-style:normal;color:var(--pri)}.hero2 .lead{font-size:18px;color:var(--mute);margin:0}
+.entry{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px}@media(max-width:1000px){.entry{grid-template-columns:minmax(0,1fr)}}
+.entrycard{display:flex;flex-direction:column;gap:10px}.entrycard h2{margin:6px 0 0}.entrycard p{margin:0}.entrycard.main{border:2px solid var(--pri);background:linear-gradient(180deg,var(--pri2),var(--card) 55%)}
+.btn.big{min-height:56px;font-size:17px;width:100%;justify-content:flex-start;padding:12px 18px}
+.journey{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:j}@media(max-width:900px){.journey{grid-template-columns:minmax(0,1fr)}}
+.journey li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}.journey b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pri);color:var(--on);margin-bottom:10px}.journey strong{display:block}.journey span{font-size:14px;color:var(--mute)}
+/* AI-filled fields */
+.aif{position:relative;padding:2px 12px 4px;border-inline-start:3px solid transparent;border-radius:4px;margin-top:6px}
+.aif.ai{border-inline-start-color:var(--pri);background:var(--soft)}
+.aif.me{border-inline-start-color:var(--line)}
+.why{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--pri);margin:6px 0 4px}
+.why.me{color:var(--mute)}.why.miss{color:var(--warn)}
+.why svg{flex:none}
+.note.ai{display:flex;gap:10px;align-items:flex-start;border-color:var(--pri);background:var(--soft)}
+.note.ai svg{flex:none;color:var(--pri);margin-top:3px}
+.chip.add{cursor:pointer;border:1px dashed var(--pri);background:transparent;color:var(--pri);font:inherit;font-size:13px;min-height:36px}
+.chip.add:hover{background:var(--soft)}
+.howai{margin:8px 0;padding-inline-start:20px}.howai li{margin:6px 0}
+details summary{cursor:pointer;color:var(--pri);font-weight:600}
+#mic[aria-pressed=true]{background:var(--pri);color:var(--on)}
+.lastupd{display:flex;gap:6px;align-items:flex-start;margin:10px 0 0;padding:8px 10px;border-radius:8px;background:var(--soft);font-size:14px;color:var(--ink)}
+.lastupd svg{flex:none;color:var(--pri);margin-top:3px}
+.rights{margin:0;padding-inline-start:20px}.rights li{margin:8px 0}
+/* simplified case screen */
+.back{display:inline-flex;gap:6px;align-items:center;font-size:14px;margin-bottom:8px}
+.casehead{margin-bottom:12px}.casehead h1{margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin:10px 0 4px;font-size:15px}
+.facts span{display:flex;flex-direction:column}.facts b{font-size:12px;color:var(--mute);font-weight:500}
+.aisum{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin-bottom:12px;line-height:1.8}
+.aisum>svg{flex:none;color:var(--pri);margin-top:4px}
+.act.now{border:2px solid var(--pri);margin-bottom:12px}
+.kicker{display:inline-block;font-size:12px;font-weight:700;color:var(--pri);background:var(--soft);padding:2px 10px;border-radius:99px;margin-bottom:6px}
+.act.now h2{font-size:20px;margin:0 0 8px}
+.flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.flow>li{counter-increment:f;position:relative;padding-inline-start:40px;margin-top:16px}
+.flow>li::before{content:counter(f);position:absolute;inset-inline-start:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--pri);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:14px}
+.flow>li.done::before{content:'✓';background:var(--ok)}
+.flow h3{margin:2px 0 8px;font-size:17px}
+.rjbox summary{color:var(--bad)}
+.lbl{display:block;font-weight:600;margin:10px 0 6px}
+.casegrid{display:block}
+.casehead>.row{flex-wrap:wrap}.casehead h1{white-space:nowrap}
+@media(max-width:640px){.casehead h1{flex-basis:100%;font-size:24px}.facts{gap:8px 16px;font-size:14px}}
+.sortbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0 0}
+.sortbar label{font-weight:600;margin:0;font-size:14px}.sortbar select{width:auto;min-width:0}
+.thsort{all:unset;cursor:pointer;font-weight:700;white-space:nowrap;display:inline-flex;gap:2px;align-items:center}
+.thsort:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:4px}
+th[aria-sort=ascending] .thsort,th[aria-sort=descending] .thsort{color:var(--pri)}
+.pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pg{min-width:40px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.pg.on{background:var(--pri);color:var(--on);border-color:var(--pri);font-weight:700}
+@media(max-width:640px){.thsort{white-space:normal}}
+.brand .bt b{color:var(--ink)}
+.brand .sadu{display:block;margin-top:4px;width:100%;height:6px}
+@media(max-width:640px){.brand .sadu{display:none}}
+</style>
+<a class="skip" href="#" id="skip">انتقل إلى المحتوى الرئيسي</a>
+<div class="govbar"><span class="flag" aria-hidden="true"></span>منصة تدريبية لأغراض التقييم ببيانات افتراضية — ليست موقعاً حكومياً رسمياً</div>
+<header class="top"><div class="in">
+<a class="brand" href="#home" aria-label="مُعين — الصفحة الرئيسية"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d2ff"/><stop offset=".45" stop-color="#0000ff"/><stop offset="1" stop-color="#5e1ad5"/></linearGradient></defs><path d="M32 2L62 32 32 62 2 32z" fill="url(#mlg)"/><path d="M32 12L52 32 32 52 12 32z" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M32 21L43 32 32 43 21 32z" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M32 28L36 32 32 36 28 32z" fill="#fff"/></svg><span class="bt"><b>مُعين</b><small>منصة شكاوى مستفيدي الاتصالات</small><svg class="sadu" width="190" height="7" viewBox="0 0 190 7" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 6L5 1L10 6z" fill="#00d2ff"/><path d="M10 6L15 1L20 6z" fill="#0000ff"/><path d="M20 6L25 1L30 6z" fill="#5e1ad5"/><path d="M30 6L35 1L40 6z" fill="#00d2ff"/><path d="M40 6L45 1L50 6z" fill="#0000ff"/><path d="M50 6L55 1L60 6z" fill="#5e1ad5"/><path d="M60 6L65 1L70 6z" fill="#00d2ff"/><path d="M70 6L75 1L80 6z" fill="#0000ff"/><path d="M80 6L85 1L90 6z" fill="#5e1ad5"/><path d="M90 6L95 1L100 6z" fill="#00d2ff"/><path d="M100 6L105 1L110 6z" fill="#0000ff"/><path d="M110 6L115 1L120 6z" fill="#5e1ad5"/><path d="M120 6L125 1L130 6z" fill="#00d2ff"/><path d="M130 6L135 1L140 6z" fill="#0000ff"/><path d="M140 6L145 1L150 6z" fill="#5e1ad5"/><path d="M150 6L155 1L160 6z" fill="#00d2ff"/><path d="M160 6L165 1L170 6z" fill="#0000ff"/><path d="M170 6L175 1L180 6z" fill="#5e1ad5"/><path d="M180 6L185 1L190 6z" fill="#00d2ff"/></svg></span></a>
+<nav class="topnav" id="topnav" aria-label="القائمة الرئيسية"></nav>
+<span class="sp"></span>
+<button class="tbtn" id="theme" aria-label="تبديل الوضع الليلي والنهاري"><svg id="thIco" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="tbtn" id="bell" aria-label="الإشعارات"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7M10 20a2 2 0 0 0 4 0"/></svg><b id="bellN" hidden></b></button>
+<div id="acct" class="acct"></div>
+</div></header>
+<div class="shell" id="shell"><nav class="side" id="side" aria-label="قائمة الحساب"></nav><main id="main" tabindex="-1"><p>جارٍ تحميل النظام…</p></main></div>
+<button class="a11yfab" id="a11yBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y" aria-label="أدوات الوصول"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 8l8 2 8-2M12 10v5M9 21l3-6 3 6"/></svg></button>
+<div id="a11y" class="a11y" role="dialog" aria-label="أدوات الوصول" hidden>
+<div class="row"><h2 class="sp" style="font-size:18px;margin:0">أدوات الوصول</h2><button class="btn ghost sm" id="a11yX">إغلاق</button></div>
+<p class="hint">تُحفظ اختياراتك في هذا المتصفح.</p>
+<div class="a11yg">
+<div><span class="lbl">حجم الخط</span><div class="seg" role="group" aria-label="حجم الخط"><button data-fs="-1" aria-label="تصغير الخط">أ−</button><button data-fs="0" aria-label="الحجم الافتراضي">أ</button><button data-fs="1" aria-label="تكبير الخط">أ+</button></div></div>
+<button class="tog" data-t="hc" aria-pressed="false"><b></b>تباين عالٍ</button>
+<button class="tog" data-t="gray" aria-pressed="false"><b></b>تدرج رمادي (لعمى الألوان)</button>
+<button class="tog" data-t="sp" aria-pressed="false"><b></b>تباعد أوسع للقراءة</button>
+<button class="tog" data-t="links" aria-pressed="false"><b></b>إبراز الروابط والأزرار</button>
+<button class="tog" data-t="calm" aria-pressed="false"><b></b>إيقاف الحركة</button>
+</div>
+<div class="row mt1"><button class="btn" id="readPage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>اقرأ الصفحة بصوت عالٍ</button><button class="btn ghost" id="stopRead">إيقاف</button><button class="btn ghost" id="a11yReset">إعادة الضبط</button></div>
+<p class="hint mt1">يعمل النظام مع قارئات الشاشة ولوحة المفاتيح: Tab للتنقل، Enter للتفعيل، Esc للإغلاق.</p>
+</div>
+<section class="fbband" aria-label="تقييم الصفحة"><div class="in" id="fb"><span>هل كانت هذه المعلومات مفيدة؟</span><button class="btn sm" data-fb="1">نعم</button><button class="btn sm" data-fb="0">لا</button></div></section>
+<footer class="foot"><div class="in">
+<div class="fcols">
+<div><h3>عن مُعين</h3><a href="#home">الرئيسية</a><a href="#faq">الأسئلة الشائعة</a><a href="#access">بيان إمكانية الوصول</a></div>
+<div><h3>الخدمات</h3><a href="#login">تقديم شكوى</a><a href="#track">تتبّع شكوى</a><a href="#staff">دخول موظفي الهيئة</a></div>
+<div><h3>الاتصال والدعم</h3><p class="hint">بيانات تواصل افتراضية لأغراض العرض.</p><p class="hint" dir="ltr" style="text-align:right">support@mueen.example</p></div>
+<div><h3>عن المشروع</h3><p class="hint">مشروع تدريبي مقدم إلى هيئة الاتصالات والفضاء والتقنية. جميع البيانات افتراضية.</p></div>
+</div>
+<div class="fbot"><span>مُعين — نموذج تدريبي · 2026</span><span id="lastUpd"></span></div>
+</div></footer>
+<div class="toast" id="toast" aria-live="polite" role="status"></div>
+<div id="modalRoot"></div>
+
+<script>
+{
+/* ===== core.js : utilities, reference data, hashing ===== */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5;
+const NOW=()=>Date.now();
+const fmtD=t=>new Date(t).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'short',day:'numeric'});
+const fmtDT=t=>new Date(t).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const daysBetween=(a,b)=>Math.round((b-a)/DAY);
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+
+/* SHA-256 (synchronous) for the tamper-evident audit chain */
+function sha256(str){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+const b=new TextEncoder().encode(str);const l=b.length;const n=((l+9+63)>>6)<<6;const m=new Uint8Array(n);m.set(b);m[l]=0x80;const dv=new DataView(m.buffer);dv.setUint32(n-4,l*8);dv.setUint32(n-8,Math.floor(l/0x20000000));
+let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];const w=new Uint32Array(64);const r=(x,k)=>x>>>k|x<<(32-k);
+for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^w[i-15]>>>3,s1=r(w[i-2],17)^r(w[i-2],19)^w[i-2]>>>10;w[i]=w[i-16]+s0+w[i-7]+s1|0}
+let[a,bb,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const S1=r(e,6)^r(e,11)^r(e,25),ch=e&f^~e&g,t1=h+S1+ch+K[i]+w[i]|0,S0=r(a,2)^r(a,13)^r(a,22),mj=a&bb^a&c^bb&c,t2=S0+mj|0;h=g;g=f;f=e;e=d+t1|0;d=c;c=bb;bb=a;a=t1+t2|0}
+H=H.map((x,i)=>x+[a,bb,c,d,e,f,g,h][i]|0)}return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+
+/* ===== Reference data ===== */
+const CATS=[
+ {id:'billing',name:'الفوترة والرسوم',team:'T1'},
+ {id:'coverage',name:'التغطية وانقطاع الشبكة',team:'T2'},
+ {id:'internet',name:'جودة وسرعة الإنترنت',team:'T2'},
+ {id:'subscription',name:'الاشتراك ونقل الرقم والإلغاء',team:'T3'},
+ {id:'spam',name:'الرسائل الدعائية وخدمات المحتوى',team:'T4'}];
+const catName=id=>(CATS.find(c=>c.id===id)||{}).name||'غير مصنفة';
+const TEAMS=[
+ {id:'T1',name:'فريق الفوترة وحماية المستخدم'},
+ {id:'T2',name:'فريق جودة الشبكات والخدمة'},
+ {id:'T3',name:'فريق الاشتراكات والترقيم'},
+ {id:'T4',name:'فريق المحتوى والرسائل'}];
+const teamName=id=>(TEAMS.find(t=>t.id===id)||{}).name||'—';
+/* Fictional service providers (no real company data is used) */
+const PROVIDERS=[
+ {id:'P1',name:'سحاب للاتصالات',kind:'متنقل وثابت',subs:9800000},
+ {id:'P2',name:'مدار موبايل',kind:'متنقل',subs:6100000},
+ {id:'P3',name:'شبكة واصل',kind:'متنقل',subs:4300000},
+ {id:'P4',name:'فايبرنت للألياف',kind:'إنترنت ثابت',subs:1200000}];
+const provName=id=>(PROVIDERS.find(p=>p.id===id)||{}).name||'—';
+/* Approximate schematic positions of Riyadh districts (x,y in 0..100, north at top) */
+const DISTRICTS=[['النرجس',50,6],['الياسمين',41,11],['الملقا',30,13],['حطين',21,19],['العقيق',37,21],['الصحافة',48,17],['الربيع',57,19],['الندى',64,14],['اليرموك',79,23],['قرطبة',72,29],['المونسية',87,27],['النخيل',39,31],['الورود',50,34],['العليا',44,42],['السليمانية',53,45],['الروضة',72,43],['النسيم',85,47],['ظهرة لبن',13,44],['الملز',61,56],['البديعة',34,58],['السويدي',25,64],['طويق',10,61],['العزيزية',52,80],['الشفا',41,88],['الدار البيضاء',73,82]];
+const DIST=DISTRICTS.map(d=>d[0]);
+const STATUS={
+ new:{n:'جديدة',c:''},triage:{n:'قيد الفرز',c:''},assigned:{n:'مسندة لباحث',c:''},study:{n:'قيد الدراسة',c:'warn'},
+ waiting:{n:'بانتظار إفادة',c:'warn'},committee:{n:'مرفوعة للجنة',c:'warn'},decided:{n:'صدر القرار',c:'ok'},
+ followup:{n:'قيد متابعة التنفيذ',c:'ok'},closed:{n:'مغلقة',c:'gray'},rejected:{n:'مرفوضة شكلياً',c:'bad'},reopened:{n:'أُعيد فتحها (تظلم)',c:'bad'}};
+const STEPS=['new','triage','assigned','study','committee','decided','followup','closed'];
+const pill=s=>`<span class="pill ${STATUS[s]?.c||''}">${STATUS[s]?.n||s}</span>`;
+const PRI={high:{n:'عالية',d:10,c:'bad'},med:{n:'متوسطة',d:20,c:'warn'},low:{n:'منخفضة',d:30,c:''}};
+const ROLES={
+ beneficiary:{n:'المستفيد',home:'me'},triage:{n:'موظف الفرز',home:'inbox'},researcher:{n:'الباحث المختص',home:'inbox'},
+ committee:{n:'عضو اللجنة المختصة',home:'committee'},manager:{n:'مدير إدارة الشكاوى',home:'dash'},admin:{n:'مدير النظام',home:'admin'}};
+/* Role-based access control: which views each role may open */
+const PERMS={
+ beneficiary:['home','me','my','new','c','notif'],
+ triage:['home','inbox','case','radar','notif'],
+ researcher:['home','inbox','case','notif'],
+ committee:['home','committee','case','followup','notif'],
+ manager:['home','dash','team','radar','inbox','case','followup','notif','audit'],
+ admin:['home','admin','audit','notif']};
+const PERM_ACTIONS=[
+ ['تقديم شكوى ومتابعتها','beneficiary'],['الرد على طلبات الإيضاح','beneficiary'],['تقييم الخدمة وتقديم تظلم','beneficiary'],
+ ['فرز الشكاوى وتوجيهها','triage,manager'],['الرفض الشكلي','triage,manager'],['إسناد الشكوى لباحث','triage,manager'],
+ ['طلب إفادات من مقدم الخدمة والإدارات','researcher'],['إعداد نتائج الدراسة والتوصية','researcher'],['رفع الشكوى للجنة','researcher'],
+ ['إصدار القرار النهائي','committee'],['متابعة تنفيذ القرارات','committee,manager'],['لوحة المؤشرات والرادار','manager,triage'],['متابعة أداء الموظفين','manager'],
+ ['إدارة المستخدمين والصلاحيات','admin'],['التحقق من سجل التدقيق','admin,manager']];
+/* Arabic number–noun agreement: cnt(5,'يوم') → "5 أيام", cnt(12,'يوم') → "12 يوماً", cnt(2,'شكوى') → "شكويان" */
+const NOUN={'يوم':['يوم واحد','يومان','أيام','يوماً'],'شكوى':['شكوى واحدة','شكويان','شكاوى','شكوى'],'إجراء':['إجراء واحد','إجراءان','إجراءات','إجراءً'],'حادثة':['حادثة واحدة','حادثتان','حوادث','حادثة'],'ساعة':['ساعة واحدة','ساعتان','ساعات','ساعة'],'طلب':['طلب واحد','طلبان','طلبات','طلباً'],'محاولة':['محاولة واحدة','محاولتان','محاولات','محاولة'],'قرار':['قرار واحد','قراران','قرارات','قراراً'],'تقييم':['تقييم واحد','تقييمان','تقييمات','تقييماً'],'دقيقة':['دقيقة واحدة','دقيقتان','دقائق','دقيقة'],'ريال':['ريال واحد','ريالان','ريالات','ريالاً']};
+const cnt=(n,w,c)=>{const f=NOUN[w];if(!f||!Number.isInteger(n))return n+' '+(f?f[0].split(' ')[0]:w);if(n===1)return f[0];if(n===2)return c==='g'?f[1].replace(/ان$/,'ين'):f[1];const r=n%100;
+ return n+' '+(n===0?f[0].split(' ')[0]:r>=3&&r<=10?f[2]:r>=11?f[3]:(n<100?f[2]:f[0].split(' ')[0]))};
+
+/* ===== ai.js : Arabic text classifier (Multinomial Naive Bayes), summariser, priority & entity extraction ===== */
+const TPL={
+ billing:['تم خصم مبلغ {amt} ريال من رصيدي بدون أي استخدام مني وتواصلت مع خدمة العملاء ولم يتم استرجاع المبلغ',
+  'الفاتورة الشهرية وصلت أعلى من قيمة الباقة المتفق عليها بمبلغ {amt} ريال ولم يتم تصحيحها حتى الآن',
+  'تم احتساب رسوم تجوال دولي علي رغم أنني لم أسافر خارج المملكة وقيمتها {amt} ريال',
+  'اشتركت في عرض بسعر مخفض لكن الشركة تحاسبني بالسعر الكامل منذ {days} أيام',
+  'تم تجديد الباقة تلقائيا وخصم {amt} ريال رغم أنني طلبت إيقاف التجديد التلقائي',
+  'فرضت الشركة رسوم إلغاء عقد غير مذكورة في الاتفاقية بقيمة {amt} ريال',
+  'تكررت الفاتورة مرتين لنفس الشهر وتم سداد المبلغ مرتين ولم يرجع الفرق'],
+ coverage:['انقطاع كامل للشبكة في حي {d} منذ {days} أيام ولا توجد تغطية داخل المنزل',
+  'ضعف شديد في الإشارة والمكالمات تنقطع باستمرار في حي {d}',
+  'لا أستطيع إجراء مكالمات أو استقبالها بسبب انعدام التغطية في منطقتي بحي {d}',
+  'الشبكة تختفي كل مساء في حي {d} والمكالمات تنقطع بعد دقيقة',
+  'انقطاع الخدمة منعني من التواصل مع المستشفى في حالة طارئة لوالدي كبير السن',
+  'لا توجد أبراج قريبة والإشارة صفر داخل البيت في حي {d} منذ {days} أيام'],
+ internet:['سرعة الإنترنت أقل بكثير من السرعة المتعاقد عليها في باقة الألياف',
+  'الإنترنت بطيء جدا ويفصل باستمرار منذ {days} أيام في حي {d}',
+  'تأخر تركيب خدمة الألياف البصرية أكثر من {days} يوما رغم دفع الرسوم',
+  'انقطاع الإنترنت المنزلي بشكل متكرر والراوتر لا يتصل بالشبكة',
+  'سرعة التحميل لا تتجاوز ميغابت واحد رغم أن الباقة مئتا ميغابت',
+  'بيانات الجوال لا تعمل والإنترنت متوقف رغم وجود رصيد في الباقة'],
+ subscription:['طلبت نقل رقمي إلى مشغل آخر ومضى {days} أيام دون تنفيذ الطلب',
+  'تم إلغاء خطي وإيقاف الرقم دون علمي أو موافقتي',
+  'تم تسجيل شريحة باسمي لم أطلبها ولا أعرف عنها شيئا',
+  'طلبت إلغاء الاشتراك والشركة ترفض الإلغاء وتستمر في إصدار الفواتير',
+  'تم تغيير باقتي إلى باقة أخرى دون طلب مني',
+  'رفضت الشركة نقل ملكية الرقم رغم اكتمال المستندات المطلوبة'],
+ spam:['تصلني رسائل دعائية مزعجة يوميا رغم أنني طلبت إيقافها',
+  'تم اشتراكي في خدمة محتوى مدفوعة عبر رسالة نصية دون موافقتي وخصم {amt} ريال',
+  'اتصالات تسويقية متكررة من أرقام مجهولة تعرض منتجات وعروض',
+  'وصلتني رسائل احتيالية تطلب بيانات حسابي البنكي باسم الشركة',
+  'خدمات قيمة مضافة مفعلة على رقمي دون علمي وتخصم من رصيدي',
+  'رسائل إعلانية من جهات مجهولة تصل في منتصف الليل']};
+/* held-out test set: hand-written phrasings that do NOT come from the training templates */
+const TESTSET=[['billing','الشركة سحبت من حسابي فلوس زيادة هذا الشهر بدون سبب'],['billing','ليش الفاتورة صارت ثلاثمئة وأنا باقتي مئة وخمسين'],['billing','دفعت السداد مرتين بالغلط ورفضوا يرجعون لي المبلغ'],['billing','حاسبوني على مكالمات دولية ما سويتها'],['billing','العرض كان بنص السعر وفجأة صار السعر كامل'],['billing','رصيدي ينقص كل يوم بدون ما أستخدم الخط'],
+['coverage','ما فيه شبكة أبد في بيتنا والجوال يطلع خارج التغطية'],['coverage','المكالمات تقطع في نصها كل مرة أكلم'],['coverage','الإشارة ضعيفة جدا وما أقدر أتصل على أهلي'],['coverage','من أسبوع والشبكة طايحة في الحي كله'],['coverage','ما قدرت أتصل بالإسعاف بسبب انقطاع الشبكة'],['coverage','في الدور الثاني ما توصل الإشارة نهائيا'],
+['internet','النت مرة بطيء ما يشغل حتى يوتيوب'],['internet','الألياف قالوا بتتركب خلال أسبوع وصار لي شهر أنتظر'],['internet','الراوتر يفصل كل ساعة والنت يقطع'],['internet','الباقة سرعتها مئة ميغا والقياس يطلع خمسة بس'],['internet','الداتا ما تشتغل مع إن عندي جيجات باقية'],['internet','الإنترنت المنزلي واقف من ثلاثة أيام'],
+['subscription','أبي أنقل رقمي لشركة ثانية وهم معطلين الطلب'],['subscription','لقيت رقم مسجل باسمي وأنا ما طلبته'],['subscription','قفلوا خطي بدون ما يبلغوني'],['subscription','طلبت إلغاء الاشتراك وما زالوا يرسلون فواتير'],['subscription','غيروا باقتي لباقة أغلى بدون موافقتي'],['subscription','رفضوا يحولون ملكية الخط لأخوي'],
+['spam','كل يوم توصلني رسايل إعلانات ما أبيها'],['spam','اشتركت بخدمة محتوى غصب عني من رسالة وانخصم رصيدي'],['spam','أرقام غريبة تتصل علي تسوق منتجات'],['spam','رسالة تقول إنها من الشركة وتطلب رقم بطاقتي البنكية'],['spam','خدمات مفعلة على رقمي ما أعرف عنها'],['spam','رسائل دعاية تجيني الساعة ثلاث الفجر']];
+const TAILS=['وأرجو حل المشكلة بأسرع وقت','وقد تواصلت معهم أكثر من مرة دون فائدة','وهذا يؤثر على عملي','ولم أحصل على أي رد واضح','وأطالب بتعويض مناسب',''];
+function fillTpl(t,R){return t.replace('{amt}',[35,49,75,99,120,150,230,345,499][Math.floor(R()*9)]).replace('{days}',[3,4,5,6,9,12,15,21][Math.floor(R()*8)]).replace('{d}',DIST[Math.floor(R()*DIST.length)])}
+const STOP=new Set('في من على الى إلى عن و او أو ثم مع منذ رغم انا أنا لي لا لم لن ما هذا هذه تم التي الذي ان أن كل قد حتى بعد عند كان دون غير اي أي هو هي بين ذلك تلك'.split(' '));
+function norm(s){return s.replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^؀-ۿ\s0-9]/g,' ')}
+function tokens(s){return norm(s).split(/\s+/).filter(Boolean).map(w=>w.length>4&&w.startsWith('ال')?w.slice(2):w).map(w=>w.length>4&&/^(و|ف|ب)ال/.test(w)?w.slice(3):w).filter(w=>w.length>1&&!STOP.has(w)&&!/^\d+$/.test(w))}
+const AI={model:null,acc:0,trainN:0,testN:0,
+ train(){const R=rng(77);const docs=[],test=[];
+  for(const c of Object.keys(TPL))for(let i=0;i<70;i++){const t=TPL[c][Math.floor(R()*TPL[c].length)];const txt=fillTpl(t,R)+' '+TAILS[Math.floor(R()*TAILS.length)];(i<55?docs:test).push([c,txt])}
+  const cnt={},tot={},prior={},V=new Set();
+  for(const[c,t]of docs){prior[c]=(prior[c]||0)+1;cnt[c]=cnt[c]||{};for(const w of tokens(t)){cnt[c][w]=(cnt[c][w]||0)+1;tot[c]=(tot[c]||0)+1;V.add(w)}}
+  this.model={cnt,tot,prior,V:V.size,N:docs.length};this.trainN=docs.length;this.testN=test.length;
+  this.acc=TESTSET.filter(([c,t])=>this.classify(t).cat===c).length/TESTSET.length;this.testN=TESTSET.length;
+  this.confusion=TESTSET.map(([c,t])=>[c,this.classify(t).cat,t])},
+ classify(text){const m=this.model,tk=tokens(text);if(!tk.length)return{cat:null,conf:0,scores:[]};
+  const sc=Object.keys(m.prior).map(c=>{let s=Math.log(m.prior[c]/m.N);for(const w of tk)s+=Math.log(((m.cnt[c][w]||0)+1)/(m.tot[c]+m.V));return[c,s]});
+  const T=Math.max(1,tk.length/3);sc.forEach(x=>x[1]/=T);const mx=Math.max(...sc.map(x=>x[1]));const ex=sc.map(([c,s])=>[c,Math.exp(s-mx)]);const z=ex.reduce((a,x)=>a+x[1],0);
+  const pr=ex.map(([c,v])=>[c,v/z]).sort((a,b)=>b[1]-a[1]);return{cat:pr[0][0],conf:pr[0][1],scores:pr}},
+ priority(text){const t=norm(text);const urgent=['مستشفي','طارئ','طوارئ','كبير السن','مريض','احتيال','بيانات حسابي','بنكي','اسعاف'];const hit=urgent.filter(u=>t.includes(norm(u)));
+  return{p:hit.length?'high':(/(\d+)\s*(يوم|ايام)/.test(t)&&+t.match(/(\d+)\s*(يوم|ايام)/)[1]>=10?'med':'med'),why:hit}},
+ entities(text){const e=[];const a=text.match(/(\d+)\s*ريال/g);if(a)e.push(['المبلغ',a.join('، ')]);const d=text.match(/(\d+)\s*(يوما|يوم|أيام|ايام)/);if(d)e.push(['المدة',d[0]]);
+  const di=DIST.find(x=>text.includes(x));if(di)e.push(['الحي',di]);const sp=['مستشفى','طارئة','كبير السن','احتيالية','البنكي'].filter(x=>text.includes(x));if(sp.length)e.push(['مؤشرات حساسية',sp.join('، ')]);return e},
+ summary(c){const cls=this.classify(c.desc);const ent=this.entities(c.desc);const first=c.desc.split(/[.،\n]/)[0].trim();
+  return `شكوى ${catName(c.cat)} ضد ${provName(c.prov)}: ${first}${ent.length?'. '+ent.map(x=>x[0]+': '+x[1]).join(' — '):''}. ${c.provTicket?'رقم تذكرة مقدم الخدمة '+c.provTicket+'.':'مقدم الخدمة لم يفتح تذكرة.'}`},
+ draftRequest(c){return `السادة/ ${provName(c.prov)} المحترمين\nبالإشارة إلى الشكوى رقم ${c.no} المقيدة لدى الهيئة بخصوص (${catName(c.cat)})، وإلى تذكرتكم رقم ${c.provTicket||'—'}، نأمل تزويدنا خلال 5 أيام عمل بما يلي:\n1. إفادتكم عن أسباب المشكلة المذكورة وتاريخ حدوثها.\n2. الإجراءات المتخذة لمعالجتها وما يثبت ذلك.\n3. ${c.cat==='billing'||c.cat==='spam'?'كشف بالمبالغ المخصومة من حساب المستفيد خلال الفترة محل الشكوى.':'سجلات أداء الشبكة في الموقع المذكور خلال الفترة محل الشكوى.'}`}};
+/* ---- explainability, quality check, similar cases ---- */
+AI.explain=function(text,cat){const m=this.model;const cats=Object.keys(m.prior);const seen=new Set();const out=[];
+ for(const w of text.split(/[\s،,.]+/)){const t=tokens(w)[0];if(!t||seen.has(t)||!m.cnt[cat])continue;seen.add(t);
+  const lp=c=>Math.log(((m.cnt[c][t]||0)+1)/(m.tot[c]+m.V));const own=lp(cat);const oth=cats.filter(c=>c!==cat).map(lp);const s=own-Math.max(...oth);if(s>0.4)out.push([w.replace(/[^؀-ۿ0-9]/g,''),s])}
+ return out.sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]).filter(Boolean)};
+AI.quality=function(f){const t=f.desc||'';const checks=[
+ ['وصف واضح (60 حرفاً فأكثر)',t.trim().length>=60],
+ ['ذكر المبلغ أو المدة',/\d+\s*(ريال|يوم|أيام|ايام|يوما|ساعة|شهر|أشهر)/.test(t)||/(يومين|أسبوع|شهر|أمس)/.test(t)],
+ ['رقم تذكرة مقدم الخدمة',!!(f.ticketOk||f.refused)],
+ ['تحديد الحي',!!f.district],
+ ['إرفاق مستند داعم',(f.files||[]).length>0]];
+ return{score:checks.filter(c=>c[1]).length,max:checks.length,checks}};
+AI.similar=function(text,excludeId,k=3){const A=new Set(tokens(text));if(!A.size)return[];
+ return DB.complaints.filter(c=>c.id!==excludeId&&c.decision).map(c=>{const B=new Set(tokens(c.desc));let i=0;A.forEach(x=>{if(B.has(x))i++});return[c,i/Math.sqrt(A.size*B.size)]})
+  .filter(x=>x[1]>.25).sort((a,b)=>b[1]-a[1]).slice(0,k)};
+AI.nearby=function(cat,district){const t=NOW()-72*36e5;return DB.complaints.filter(c=>c.cat===cat&&c.district===district&&c.created>t).length};
+/* ---- AI form filling: extracts structured fields from free text, each with a human-readable reason ---- */
+AI.extract=function(text){const t=text||'';const out={};
+ const pk=[['P1',['سحاب']],['P2',['مدار']],['P3',['واصل']],['P4',['فايبرنت','فايبر نت']]];
+ const hasW=k=>new RegExp('(^|[\\s،.(])(و|ب|مع|ل)?'+k+'([\\s،.)]|$)').test(t);for(const [id,ks] of pk){const k=ks.find(hasW);if(k){out.prov={v:id,why:`ذكرتَ «${k}» في وصفك`};break}}
+ if(!out.prov&&/(ألياف|الألياف|فايبر)/.test(t))out.prov={v:'P4',why:'ذكرتَ الألياف، وفايبرنت هو مزود الألياف المسجل',weak:true};
+ const tk=t.match(/TK-?\s?(\d{6})/i);if(tk)out.ticket={v:'TK-'+tk[1],why:'وجدنا رقم التذكرة في وصفك'};
+ if(/(رفض|ما رضي|مارضي|رفضوا)[^.،]{0,25}(تذكرة|بلاغ|شكوى)/.test(t))out.refused={v:true,why:'ذكرتَ أن مقدم الخدمة رفض فتح تذكرة'};
+ const di=DIST.find(x=>t.includes(x));if(di)out.district={v:di,why:`ذكرتَ حي «${di}»`};
+ if(t.trim().length>=12){const r=this.classify(t);const w=this.explain(t,r.cat);out.cat={v:r.cat,conf:Math.min(.99,r.conf),why:w.length?`بسبب كلمات: ${w.slice(0,3).join('، ')}`:'بناءً على المعنى العام للوصف',words:w}}
+ const pr=this.priority(t);out.pri={v:pr.p,why:pr.why.length?`مؤشرات حساسة: ${pr.why.join('، ')}`:'لا توجد مؤشرات حالة طارئة'};
+ return out};
+AI.docHints=function(cat){return({billing:['صورة الفاتورة محل الاعتراض','كشف الحساب أو رسالة الخصم'],coverage:['لقطة شاشة تُظهر انعدام الإشارة','رسالة مقدم الخدمة عن التذكرة'],internet:['نتيجة اختبار السرعة','صورة العقد أو الباقة المشتراة'],subscription:['طلب الإلغاء أو النقل','رسالة مقدم الخدمة بالرفض'],spam:['لقطة شاشة للرسالة الدعائية','الفاتورة التي تُظهر الخصم']})[cat]||['أي مستند يدعم شكواك']};
+AI.missing=function(f){const t=f.desc||'';const m=[];
+ if(!/\d+\s*(ريال|يوم|أيام|ايام|يوما|ساعة|شهر|أشهر)|(يومين|أسبوع|شهر|أمس)/.test(t))m.push(['متى بدأت المشكلة؟',' بدأت المشكلة منذ … أيام.']);
+ if((f.cat==='billing'||f.cat==='spam')&&!/ريال/.test(t))m.push(['كم المبلغ المخصوم؟',' المبلغ المخصوم … ريال.']);
+ if(!/(تواصلت|اتصلت|راجعت|بلغت|بلّغت|كلمت)/.test(t))m.push(['هل تواصلت مع مقدم الخدمة؟',' تواصلت مع مقدم الخدمة ولم تُحل المشكلة.']);
+ if(!f.district&&!DIST.some(x=>t.includes(x)))m.push(['في أي حي؟',' في حي …']);
+ return m.slice(0,3)};
+/* ---- AI pre-filling for staff decisions: every suggestion comes with its reason ---- */
+AI.staffSuggest=function(c){const sim=this.similar(c.desc,c.id,5);const fav=sim.filter(x=>x[0].decision.outcome.startsWith('لصالح')).length;
+ const reqs=DB.reqs.filter(q=>q.cid===c.id);const provAns=reqs.find(q=>q.target==='provider'&&q.answer);const ent=this.entities(c.desc);
+ const money=c.cat==='billing'||c.cat==='spam';
+ const team=CATS.find(x=>x.id===c.cat).team;const rs=DB.staff.filter(s=>s.role==='researcher'&&s.team===team).map(s=>[s,DB.complaints.filter(x=>x.researcher===s.id&&!['closed','rejected'].includes(x.status)).length]).sort((a,b)=>a[1]-b[1]);
+ const out={sim,fav,
+  researcher:rs[0]&&{v:rs[0][0].id,why:`الأقل عبئاً في ${teamName(team)} (الشكاوى المفتوحة لديه: ${rs[0][1]})`},
+  cat:{v:c.aiCat,why:`${this.explain(c.desc,c.aiCat).slice(0,3).join('، ')||'المعنى العام'} — ثقة ${Math.min(99,Math.round(c.aiConf*100))}%`},
+  pri:{v:c.pri,why:c.priWhy&&c.priWhy.length?`مؤشرات حساسة: ${c.priWhy.join('، ')}`:'لا توجد مؤشرات حالة طارئة'}};
+ const admit=provAns&&/(نقر|أقر|ثبت|بوجود الخلل|تؤيد)/.test(provAns.answer);
+ out.findings={v:(provAns?`أفاد مقدم الخدمة (${provName(c.prov)}) بما يلي: ${provAns.answer} `:'')+(ent.length?`وتضمنت الشكوى: ${ent.filter(e=>e[0]!=='مؤشرات حساسة').map(e=>e[0]+' '+e[1]).join('، ')}. `:'')+(admit?'وبناءً عليه تثبت المخالفة المشار إليها في الشكوى.':provAns?'ولم يثبت من الإفادة ما يؤكد المخالفة.':'(بانتظار إفادة مقدم الخدمة لاستكمال الدراسة)'),
+  why:provAns?'مبني على إفادة مقدم الخدمة وما ورد في الشكوى':'لا توجد إفادة بعد، فالمسودة مبدئية'};
+ const recs=['إلزام مقدم الخدمة بمعالجة المشكلة وتعويض المستفيد','إلزام مقدم الخدمة بالاسترداد','حفظ الشكوى لعدم ثبوت المخالفة','إحالة لإدارة الالتزام لاتخاذ إجراء نظامي'];
+ const favour=admit||(sim.length&&fav/sim.length>=.5);
+ out.rec={v:favour?(money?recs[1]:recs[0]):recs[2],why:[admit?'مقدم الخدمة أقر بالخلل':'',sim.length?`${fav} من ${sim.length} حالات مشابهة صدرت لصالح المستفيد`:'لا توجد حالات مشابهة',money?'الشكوى مالية':''].filter(Boolean).join(' · ')};
+ const st=c.study;const sOut=st?(st.rec.startsWith('حفظ')?'حفظ الشكوى لعدم ثبوت المخالفة':st.rec.includes('الاسترداد')&&fav<sim.length/2&&sim.length?'لصالح المستفيد جزئياً':'لصالح المستفيد'):'لصالح المستفيد';
+ out.outcome={v:sOut,why:st?`مبني على توصية الباحث «${st.rec}»${sim.length?` و${fav} من ${sim.length} حالات مشابهة لصالح المستفيد`:''}`:'لا توجد دراسة'};
+ out.rationale={v:`بعد الاطلاع على الشكوى رقم ${c.no} ونتائج دراسة الباحث${st?` («${st.findings.slice(0,120)}${st.findings.length>120?'…':''}»)`:''}، وإفادة مقدم الخدمة والمستندات المرفقة، واستناداً إلى نظام الاتصالات وتقنية المعلومات ولائحته التنفيذية، قررت اللجنة ما يلي.`,why:'صاغه المساعد من نتائج الدراسة والإفادات'};
+ out.action={v:money?'استرداد المبلغ محل الشكوى لحساب المستفيد':'معالجة المشكلة وتقديم ما يثبت ذلك',why:money?'الشكوى مالية، فالإجراء المعتاد الاسترداد':'الإجراء المعتاد لشكاوى الخدمة'};
+ return out};
+
+/* ===== api.js : data store + service layer (simulates the back-end REST API) ===== */
+const KEY='mueen-db-v3';
+let DB=null;
+const STAFF=[
+ {id:'S1',name:'ريم القحطاني',role:'triage',team:null},
+ {id:'S2',name:'فهد الدوسري',role:'researcher',team:'T1'},{id:'S3',name:'منيرة الحربي',role:'researcher',team:'T2'},
+ {id:'S4',name:'عبدالله الشمري',role:'researcher',team:'T2'},{id:'S5',name:'هيفاء الزهراني',role:'researcher',team:'T3'},
+ {id:'S6',name:'تركي العنزي',role:'researcher',team:'T4'},
+ {id:'S7',name:'د. خالد المطيري',role:'committee',team:null},{id:'S8',name:'أ. لمى السبيعي',role:'committee',team:null},
+ {id:'S9',name:'سلطان الغامدي',role:'manager',team:null},{id:'S10',name:'نوف العمري',role:'admin',team:null}];
+const staffName=id=>(DB.staff.find(s=>s.id===id)||{}).name||'—';
+const FIRST=['نورة','محمد','سارة','عبدالرحمن','لطيفة','ماجد','هند','يوسف','جواهر','سعود','ريما','بندر','أمل','نايف','دانة','راشد','شهد','وليد','غادة','مشعل','Rahul','Maria','أحمد','فاطمة'];
+const LAST=['الشهري','العتيبي','القحطاني','الدوسري','المالكي','الحربي','الزهراني','الغامدي','العنزي','السبيعي','الرشيدي','البقمي','Sharma','Santos','الأنصاري','الخالدي'];
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function load(){try{const s=localStorage.getItem(KEY);if(s){DB=JSON.parse(s);return true}}catch(e){}return false}
+
+/* ---- audit chain: every action is appended with hash = SHA256(prevHash + payload) ---- */
+function audit(cid,actor,action,details,ts){const prev=DB.audit.length?DB.audit[DB.audit.length-1].hash:'0'.repeat(64);
+ const e={id:DB.audit.length+1,cid,actor,action,details:details||'',ts:ts||NOW(),prev};e.hash=sha256(prev+'|'+e.id+'|'+cid+'|'+actor+'|'+action+'|'+e.details+'|'+e.ts);DB.audit.push(e);return e}
+function verifyChain(){let prev='0'.repeat(64);for(const e of DB.audit){const h=sha256(prev+'|'+e.id+'|'+e.cid+'|'+e.actor+'|'+e.action+'|'+e.details+'|'+e.ts);if(e.prev!==prev||e.hash!==h)return{ok:false,at:e.id};prev=e.hash}return{ok:true,n:DB.audit.length}}
+function notify(to,msg,cid,ts,channel){DB.notifs.push({id:DB.notifs.length+1,to,msg,cid,ts:ts||NOW(),read:false,channel:channel||'المنصة + رسالة نصية'})}
+
+/* ---- Simulated provider API (external service is mocked, as the assignment allows) ---- */
+function providerTicketLookup(prov,ticket){if(!/^TK-\d{6}$/.test(ticket||''))return{found:false,msg:'صيغة رقم التذكرة غير صحيحة (المثال: TK-482915)'};
+ const d=+ticket.slice(-1);if(d===0)return{found:false,msg:'لم يُعثر على التذكرة لدى مقدم الخدمة'};
+ if(d===1)return{found:true,status:'محلولة',age:12,msg:'التذكرة مسجلة لدى مقدم الخدمة كمحلولة. إن لم تكن المشكلة حُلّت فعلاً، اذكر ذلك في الوصف.'};
+ const age=[0,0,2,3,5,8,11,14,19,26][d];return{found:true,status:'مفتوحة',age,msg:age<7?`التذكرة مفتوحة منذ ${cnt(age,'يوم','g')} فقط. المهلة المفترضة لمقدم الخدمة 7 أيام؛ يمكنك المتابعة وستقرر جهة الفرز.`:`التذكرة مفتوحة منذ ${cnt(age,'يوم','g')} دون حل — مؤهلة للتصعيد إلى الهيئة.`}}
+
+const nextNo=()=>{DB.seq++;return 'CMP-2026-'+String(DB.seq).padStart(5,'0')};
+const getC=id=>DB.complaints.find(c=>c.id===id);
+const slaDue=c=>c.created+PRI[c.pri].d*DAY;
+const slaLeft=c=>Math.ceil((slaDue(c)-(c.closed||NOW()))/DAY);
+
+const api={
+ submit(u,f,ts){ts=ts||NOW();const cls=AI.classify(f.desc);const cat=f.cat||cls.cat;const pr=AI.priority(f.desc);
+  const amt=/\d+\s*ريال/.test(f.desc);const pri=pr.why.length?'high':(cat==='spam'&&!amt?'low':'med');
+  const c={id:'C'+(DB.complaints.length+1),no:nextNo(),user:u.id,prov:f.prov,provTicket:f.ticket||'',provRefused:!!f.refused,cat,userCat:f.cat||'',
+   aiCat:cls.cat,aiConf:+cls.conf.toFixed(2),desc:f.desc,district:f.district,pri,priWhy:pr.why,status:'new',team:null,researcher:null,created:ts,updated:ts,closed:null,
+   files:(f.files||[]).map(x=>({...x,by:'المستفيد',ts})),study:null,decision:null,rating:null,appeal:null,incident:null};
+  DB.complaints.push(c);audit(c.id,u.name,'تقديم الشكوى',`${catName(cat)} — ${provName(f.prov)}`,ts);
+  if(c.files.length)audit(c.id,u.name,'إرفاق مستندات',c.files.map(x=>x.name).join('، '),ts+1000);
+  notify(u.id,`تم استلام شكواك رقم ${c.no}. ستصلك التحديثات هنا وبرسالة نصية.`,c.id,ts);
+  cluster(c,ts);return c},
+ startTriage(id,actor,ts){const c=getC(id);c.status='triage';c.updated=ts||NOW();audit(id,actor,'بدء الفرز','',ts)},
+ route(id,team,pri,actor,ts){const c=getC(id);c.team=team;c.pri=pri||c.pri;c.status='triage';c.updated=ts||NOW();audit(id,actor,'توجيه للفريق',`${teamName(team)} — أولوية ${PRI[c.pri].n}${c.aiCat===c.cat?' (وفق اقتراح النموذج)':''}`,ts)},
+ assign(id,sid,actor,ts){const c=getC(id);c.researcher=sid;c.status='assigned';c.updated=ts||NOW();audit(id,actor,'إسناد لباحث',staffName(sid),ts);notify(sid,`أُسندت إليك الشكوى ${c.no}`,id,ts,'المنصة')},
+ reject(id,reason,actor,ts){const c=getC(id);c.status='rejected';c.closed=ts||NOW();c.updated=c.closed;c.rejectReason=reason;audit(id,actor,'رفض شكلي',reason,ts);notify(c.user,`تعذر قبول الشكوى ${c.no}: ${reason}`,id,ts)},
+ startStudy(id,actor,ts){const c=getC(id);c.status='study';c.updated=ts||NOW();audit(id,actor,'بدء الدراسة','',ts)},
+ requestInfo(id,r,actor,ts){ts=ts||NOW();const c=getC(id);const q={id:'R'+(DB.reqs.length+1),cid:id,target:r.target,targetName:r.targetName,q:r.q,due:ts+(r.days||5)*DAY,ts,status:'open',answer:null,ats:null,files:[]};
+  DB.reqs.push(q);c.status='waiting';c.updated=ts;audit(id,actor,'طلب إفادة',`${q.targetName}: ${q.q.slice(0,80)}`,ts);
+  if(r.target==='beneficiary')notify(c.user,`طلب الباحث إيضاحاً بخصوص شكواك ${c.no}`,id,ts);return q},
+ answer(rid,text,files,actor,ts){ts=ts||NOW();const q=DB.reqs.find(x=>x.id===rid);q.answer=text;q.ats=ts;q.status='answered';q.files=(files||[]).map(f=>({...f,by:actor,ts}));
+  const c=getC(q.cid);c.files.push(...q.files);if(!DB.reqs.some(x=>x.cid===c.id&&x.status==='open'))c.status='study';c.updated=ts;
+  audit(c.id,actor,'ورود إفادة',`${q.targetName}${q.files.length?' + '+q.files.length+' مرفق':''}`,ts);if(c.researcher)notify(c.researcher,`وردت إفادة على الشكوى ${c.no}`,c.id,ts,'المنصة')},
+ saveStudy(id,s,actor,ts){const c=getC(id);c.study={...s,by:actor,ts:ts||NOW()};c.updated=c.study.ts;audit(id,actor,'حفظ نتائج الدراسة والتوصية',s.rec,ts)},
+ escalate(id,actor,ts){const c=getC(id);c.status='committee';c.updated=ts||NOW();audit(id,actor,'رفع للجنة المختصة','',ts)},
+ decide(id,d,actor,ts){ts=ts||NOW();const c=getC(id);c.decision={...d,by:actor,ts};
+  const acts=(d.actions||[]).map(a=>({id:'A'+(DB.actions.length+1),cid:id,...a,status:'open',ts}));acts.forEach(a=>DB.actions.push(a));
+  c.status=acts.length?'followup':'closed';if(!acts.length)c.closed=ts;c.updated=ts;
+  audit(id,actor,'إصدار القرار',`${d.outcome} — الإجراءات المطلوبة: ${acts.length}`,ts);
+  notify(c.user,`صدر القرار في شكواك ${c.no}: ${d.outcome}`,id,ts);notify('prov:'+c.prov,`قرار ملزم في الشكوى ${c.no}: ${d.outcome}`,id,ts,'بريد رسمي');
+  if(c.researcher)notify(c.researcher,`صدر قرار اللجنة في ${c.no}`,id,ts,'المنصة')},
+ completeAction(aid,ev,actor,ts){ts=ts||NOW();const a=DB.actions.find(x=>x.id===aid);a.status='done';a.evidence=ev;a.dts=ts;const c=getC(a.cid);
+  audit(c.id,actor,'تنفيذ إجراء',a.text,ts);
+  if(DB.actions.filter(x=>x.cid===c.id).every(x=>x.status==='done')){c.status='closed';c.closed=ts;c.updated=ts;audit(c.id,actor,'إغلاق الشكوى','اكتمل تنفيذ جميع الإجراءات',ts+1000);notify(c.user,`أُغلقت شكواك ${c.no} بعد تنفيذ القرار. نرجو تقييم تجربتك.`,c.id,ts)}},
+ rate(id,stars,comment,actor,ts){const c=getC(id);c.rating={stars,comment,ts:ts||NOW()};audit(id,actor,'تقييم الخدمة',stars+' من 5',ts)},
+ appeal(id,reason,actor,ts){ts=ts||NOW();const c=getC(id);c.appeal={reason,ts};c.status='reopened';c.closed=null;c.updated=ts;audit(id,actor,'تقديم تظلم',reason,ts);notify('S7',`تظلم جديد على الشكوى ${c.no}`,id,ts,'المنصة')}
+};
+/* ---- Mass-complaint radar: same category + district within 72h, 5+ complaints => one incident ---- */
+function cluster(c,ts){const win=72*36e5;const near=DB.complaints.filter(x=>x.cat===c.cat&&x.district===c.district&&Math.abs(x.created-c.created)<win&&x.status!=='rejected');
+ if(near.length<5)return;let inc=DB.incidents.find(i=>i.cat===c.cat&&i.district===c.district&&i.status==='open');
+ if(!inc){inc={id:'I'+(DB.incidents.length+1),cat:c.cat,district:c.district,prov:c.prov,status:'open',ts:ts||NOW(),members:[]};DB.incidents.push(inc);
+  audit(c.id,'النظام (الرادار)','رصد حادثة جماعية',`${catName(c.cat)} — حي ${c.district}`,ts);notify('S9',`رصد الرادار ${cnt(near.length,'شكوى','g')} من ${catName(c.cat)} في حي ${c.district} خلال 72 ساعة`,c.id,ts,'المنصة')}
+ for(const x of near)if(!inc.members.includes(x.id)){inc.members.push(x.id);x.incident=inc.id}}
+
+/* ===== seed.js : deterministic synthetic data (≈320 complaints over 120 days) ===== */
+function seed(){const R=rng(2026);const pick=a=>a[Math.floor(R()*a.length)];const now=NOW();
+ DB={v:1,seq:0,users:[],staff:STAFF.map(s=>({...s})),complaints:[],reqs:[],actions:[],notifs:[],incidents:[],audit:[],
+  settings:{providerGraceDays:7,appealDays:10,clusterN:5,clusterHours:72,sla:{high:10,med:20,low:30}},seededAt:now};
+ DB.users.push({id:'U1',name:'نورة الشهري',kind:'مواطن',idno:'10••••5482',phone:'05•••••317',email:'noura@example.com',auth:'نفاذ'});
+ for(let i=2;i<=150;i++){const k=R()<.72?'مواطن':R()<.85?'مقيم':'زائر';DB.users.push({id:'U'+i,name:pick(FIRST)+' '+pick(LAST),kind:k,idno:(k==='مواطن'?'1':'2')+'0••••'+String(1000+Math.floor(R()*8999)),phone:'05•••••'+String(100+Math.floor(R()*899)),email:'',auth:pick(['نفاذ','نفاذ','رمز تحقق','بريد وكلمة مرور'])})}
+ const U=id=>DB.users.find(u=>u.id===id);const Q=[];const at=(ts,fn)=>{if(ts<now-60000)Q.push([ts,fn])};
+ const provFor=cat=>cat==='internet'?(R()<.5?'P4':pick(['P1','P2','P3'])):(R()<.4?'P1':R()<.55?'P2':'P3');
+ const research=team=>pick(DB.staff.filter(s=>s.role==='researcher'&&s.team===team)).id;
+ const OUT=['لصالح المستفيد','لصالح المستفيد جزئياً','لصالح المستفيد','حفظ الشكوى لعدم ثبوت المخالفة'];
+ const ACT={billing:a=>`استرداد مبلغ ${cnt(a,"ريال")} لحساب المستفيد`,coverage:()=>'معالجة ضعف التغطية في الموقع وتقديم تقرير قياس ميداني',internet:()=>'إعادة الخدمة للسرعة المتعاقد عليها أو خفض قيمة الباقة',subscription:()=>'تنفيذ طلب المستفيد (النقل/الإلغاء) وإيقاف الفوترة',spam:a=>`إلغاء الخدمة غير المطلوبة واسترداد ${cnt(a,"ريال")}`};
+ function plan(c0,opts={}){const t0=c0.ts;const A=(now-t0)/DAY;const team=CATS.find(c=>c.id===c0.cat).team;const r=research(team);const amt=pick([49,75,99,120,230]);
+  let cRef=null;at(t0,()=>{cRef=api.submit(U(c0.user),c0,t0)});
+  if(opts.stop==='new'||A<.4)return;
+  at(t0+.3*DAY,()=>api.startTriage(cRef.id,'ريم القحطاني',t0+.3*DAY));
+  if(!opts.force&&R()<.06){at(t0+.6*DAY,()=>api.reject(cRef.id,pick(['لم يسبق التقدم بالشكوى لدى مقدم الخدمة','موضوع الشكوى خارج اختصاص الهيئة','الشكوى مكررة لشكوى قائمة']),'ريم القحطاني',t0+.6*DAY));return}
+  at(t0+.5*DAY,()=>api.route(cRef.id,team,null,'ريم القحطاني',t0+.5*DAY));
+  if(opts.stop==='triage'||A<1.2)return;
+  at(t0+1*DAY,()=>api.assign(cRef.id,opts.r||r,'ريم القحطاني',t0+DAY));
+  if(A<2)return;
+  const rn=()=>staffName(cRef.researcher);
+  at(t0+1.6*DAY,()=>api.startStudy(cRef.id,rn(),t0+1.6*DAY));
+  let q=null;at(t0+2*DAY,()=>{q=api.requestInfo(cRef.id,{target:'provider',targetName:provName(cRef.prov),q:AI.draftRequest(cRef),days:5},rn(),t0+2*DAY)});
+  const ans=t0+(opts.det?4:3+R()*4)*DAY;if(opts.stop==='waiting'||ans>now)return;
+  at(ans,()=>api.answer(q.id,pick(['تم التحقق من الحالة، والمشكلة ناتجة عن خلل تقني تمت معالجته جزئياً. مرفق السجل.','لا يوجد خلل من جهتنا وتم تقديم الخدمة وفق العقد. مرفق كشف الحساب.','نقر بوجود الخطأ وسنصححه، مرفق ما يثبت الإجراء.']),[{name:'إفادة_مقدم_الخدمة.pdf',size:182000,type:'pdf'}],provName(cRef.prov),ans));
+  const st=ans+(opts.det?2:1+R()*3)*DAY;if(st>now)return;
+  const SP=pick([['المستفيد تضرر من خطأ في الفوترة ثابت بكشف الحساب.','إلزام مقدم الخدمة بالاسترداد'],['الخدمة لم تُقدم وفق المستوى المتعاقد عليه خلال الفترة محل الشكوى.','إلزام مقدم الخدمة بمعالجة المشكلة وتعويض المستفيد'],['مقدم الخدمة التزم بالإجراءات ولم تثبت مخالفة.','حفظ الشكوى لعدم ثبوت المخالفة']]);
+  at(st,()=>api.saveStudy(cRef.id,{findings:'بعد مراجعة إفادة مقدم الخدمة والمستندات المرفقة، تبيّن أن '+SP[0],rec:SP[1]},rn(),st));
+  const es=st+.5*DAY;if(opts.stop==='committee'||es>now)return;
+  at(es,()=>api.escalate(cRef.id,rn(),es));
+  const dd=es+(opts.det?3:1+R()*(R()<.15?16:6))*DAY;if(dd>now)return;
+  const out=opts.out||(SP[1].startsWith('حفظ')?(R()<.8?OUT[3]:OUT[1]):pick(OUT.slice(0,3)));const acts=out.startsWith('حفظ')?[]:[{text:ACT[c0.cat](amt),resp:provName(c0.prov),due:dd+7*DAY}];
+  at(dd,()=>api.decide(cRef.id,{outcome:out,rationale:'استناداً إلى نتائج الدراسة وإفادة مقدم الخدمة والمستندات المرفقة.',members:['د. خالد المطيري','أ. لمى السبيعي'],actions:acts},'د. خالد المطيري',dd));
+  if(!acts.length){if(R()<.7)at(dd+DAY,()=>api.rate(cRef.id,pick([2,3,3,4]),'','',dd+DAY));return}
+  const done=dd+(opts.det?3:2+R()*6)*DAY;if(opts.stop==='followup'||done>now)return;
+  at(done,()=>{const a=DB.actions.find(x=>x.cid===cRef.id&&x.status==='open');if(a)api.completeAction(a.id,'إشعار تنفيذ من مقدم الخدمة مع المستند المؤيد','سلطان الغامدي',done)});
+  if(!opts.noRate&&R()<.75)at(done+DAY,()=>api.rate(cRef.id,pick([3,4,4,5,5,5]),'','',done+DAY))}
+ // background complaints
+ for(let i=0;i<300;i++){const cat=pick(['billing','billing','coverage','coverage','internet','internet','subscription','spam']);const age=Math.pow(R(),1.4)*120;const R2=rng(i+9);
+  const desc=fillTpl(pick(TPL[cat]),R2)+' '+pick(TAILS);const di=desc.match(new RegExp(DIST.join('|')));
+  plan({user:'U'+(2+Math.floor(R()*149)),prov:provFor(cat),cat,desc,district:di?di[0]:pick(DIST),ticket:'TK-'+(100000+Math.floor(R()*899990)),ts:now-age*DAY})}
+ // injected live clusters for the radar demo
+ for(let i=0;i<13;i++)plan({user:'U'+(20+i),prov:'P2',cat:'coverage',desc:pick(['انقطاع كامل للشبكة في حي النرجس منذ يومين ولا توجد تغطية داخل المنزل','ضعف شديد في الإشارة والمكالمات تنقطع باستمرار في حي النرجس','الشبكة مقطوعة تماما في حي النرجس من أمس ولا أستطيع الاتصال']),district:'النرجس',ticket:'TK-5'+(10000+i*37),ts:now-(40-i*3)*36e5},{stop:i<4?'triage':'new'});
+ for(let i=0;i<8;i++)plan({user:'U'+(60+i),prov:'P4',cat:'internet',desc:pick(['الإنترنت بطيء جدا ويفصل باستمرار منذ ثلاثة أيام في حي الملز','انقطاع الإنترنت المنزلي بشكل متكرر في حي الملز والراوتر لا يتصل بالشبكة']),district:'الملز',ticket:'TK-7'+(20000+i*41),ts:now-(60-i*6)*36e5},{stop:'triage'});
+ // featured demo cases for the beneficiary (U1) and researcher
+ plan({user:'U1',prov:'P2',cat:'spam',desc:'تم اشتراكي في خدمة محتوى مدفوعة عبر رسالة نصية دون موافقتي وخصم 75 ريال من رصيدي على مدى ثلاثة أشهر',district:'الياسمين',ticket:'TK-318274',ts:now-16*DAY},{force:1,noRate:1,det:1,out:'لصالح المستفيد'});
+ plan({user:'U1',prov:'P1',cat:'billing',desc:'الفاتورة الشهرية وصلت أعلى من قيمة الباقة المتفق عليها بمبلغ 230 ريال، وتواصلت مع خدمة العملاء أكثر من مرة ولم يتم تصحيحها',district:'الياسمين',ticket:'TK-604418',ts:now-6*DAY},{force:1,r:'S2',stop:'waiting'});
+ for(let i=0;i<5;i++)plan({user:'U'+(80+i),prov:pick(['P1','P2','P3']),cat:'billing',desc:fillTpl(TPL.billing[i],rng(500+i)),district:pick(DIST),ticket:'TK-'+(300000+i*1111),ts:now-(18+i*2)*DAY},{force:1,stop:'committee',r:'S2'});
+ Q.sort((a,b)=>a[0]-b[0]);for(const[,fn]of Q)fn();
+ // the demo billing case: researcher asks beneficiary for the bill copy
+ const d=DB.complaints.find(c=>c.user==='U1'&&c.cat==='billing');if(d){const q=DB.reqs.find(x=>x.cid===d.id);if(q&&q.status==='open')api.answer(q.id,'نقر بوجود فرق في الفاتورة وجارٍ التحقق من سببه.',[{name:'كشف_حساب_المستفيد.pdf',size:96000,type:'pdf'}],provName(d.prov),now-2*DAY);
+  api.requestInfo(d.id,{target:'beneficiary',targetName:'المستفيد',q:'نأمل إرفاق صورة من الفاتورة محل الشكوى، وصورة من العرض أو العقد الذي يوضح قيمة الباقة المتفق عليها.',days:5},'فهد الدوسري',now-1*DAY)}
+ DB.notifs.forEach(n=>n.read=n.ts<now-3*DAY);save()}
+
+/* ===== ui.js : session, router, accessibility, shared widgets ===== */
+const S={id:'guest',role:null};
+/* Demo staff accounts (shown on the staff login page for evaluators) */
+const ACCOUNTS=[['triage','S1'],['billing.researcher','S2'],['network.researcher','S3'],['committee','S7'],['manager','S9'],['admin','S10']];
+const DEMO_PW='Mueen@2026';
+function me(){return S.id.startsWith('U')?DB.users.find(u=>u.id===S.id):DB.staff.find(s=>s.id===S.id)}
+function setPersona(id,go=true){S.id=id;S.role=id==='guest'?null:id.startsWith('U')?'beneficiary':DB.staff.find(s=>s.id===id).role;
+ try{sessionStorage.setItem('mueen-persona',id)}catch(e){}
+ if(go)location.hash=S.role?ROLES[S.role].home:'home';render()}
+function toast(m){const d=document.createElement('div');d.textContent=m;$('#toast').append(d);setTimeout(()=>d.remove(),4500)}
+function modal(html){$('#modalRoot').innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="card" tabindex="-1">${html}</div></div>`;const m=$('#modalRoot .modal');m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeModal()});m.querySelector('.card').focus()}
+function closeModal(){$('#modalRoot').innerHTML=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();a11yOpen(false)}});
+function myNotifs(){const ids=[S.id];if(S.role==='committee')ids.push('S7');return DB.notifs.filter(n=>ids.includes(n.to))}
+
+/* ---- text to speech (Web Speech API) ---- */
+function speak(text){try{const ss=window.speechSynthesis;if(!ss)throw 0;ss.cancel();const u=new SpeechSynthesisUtterance(text.replace(/\s+/g,' ').slice(0,3000));u.lang='ar-SA';u.rate=.95;const v=ss.getVoices().find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;ss.speak(u);toast('جارٍ القراءة بصوت عالٍ…')}catch(e){toast('القراءة الصوتية غير مدعومة في هذا المتصفح')}}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
+
+/* ---- accessibility preferences ---- */
+const A11Y_KEY='mueen-a11y';let A11Y={fs:0,hc:false,gray:false,sp:false,links:false,calm:false};
+try{Object.assign(A11Y,JSON.parse(localStorage.getItem(A11Y_KEY)||'{}'))}catch(e){}
+function applyA11y(){const h=document.documentElement;['hc','gray','sp','links','calm'].forEach(k=>h.classList.toggle('a-'+k,!!A11Y[k]));
+ document.body.style.zoom=[.9,1,1.15,1.3][A11Y.fs+1]||1;
+ document.querySelectorAll('.tog').forEach(b=>b.setAttribute('aria-pressed',!!A11Y[b.dataset.t]));
+ document.querySelectorAll('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fs===A11Y.fs));
+ try{localStorage.setItem(A11Y_KEY,JSON.stringify(A11Y))}catch(e){}}
+function a11yOpen(o){$('#a11y').hidden=!o;$('#a11yBtn').setAttribute('aria-expanded',o);if(o)$('#a11y button').focus()}
+$('#a11yBtn').onclick=()=>a11yOpen($('#a11y').hidden);$('#a11yX').onclick=()=>{a11yOpen(false);$('#a11yBtn').focus()};
+document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{const v=+b.dataset.fs;A11Y.fs=v===0?0:Math.max(-1,Math.min(2,A11Y.fs+v));applyA11y()});
+document.querySelectorAll('.tog').forEach(b=>b.onclick=()=>{A11Y[b.dataset.t]=!A11Y[b.dataset.t];applyA11y()});
+$('#readPage').onclick=()=>speak($('#main').innerText);$('#stopRead').onclick=stopSpeak;
+$('#a11yReset').onclick=()=>{A11Y={fs:0,hc:false,gray:false,sp:false,links:false,calm:false};applyA11y()};
+/* ---- light / dark mode ---- */
+let THEME='light';try{THEME=localStorage.getItem('mueen-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
+function applyTheme(){document.documentElement.dataset.theme=THEME;$('#theme').setAttribute('aria-pressed',THEME==='dark');$('#theme').title=THEME==='dark'?'الوضع النهاري':'الوضع الليلي';
+ $('#thIco').innerHTML=THEME==='dark'?'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';try{localStorage.setItem('mueen-theme',THEME)}catch(e){}}
+$('#theme').onclick=()=>{THEME=THEME==='dark'?'light':'dark';applyTheme();toast(THEME==='dark'?'تم تفعيل الوضع الليلي':'تم تفعيل الوضع النهاري')};
+try{$('#lastUpd').textContent='آخر تحديث للموقع: '+fmtD(NOW())}catch(e){}
+$('#skip').onclick=e=>{e.preventDefault();$('#main').focus()};
+document.querySelectorAll('[data-fb]').forEach(b=>b.onclick=()=>{$('#fb').innerHTML=`<span>${b.dataset.fb==='1'?'شكراً لك، سعدنا بذلك.':'شكراً لملاحظتك، سنعمل على تحسين هذه الصفحة.'}</span>`});
+
+const ICON={edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',check:'M5 12l5 5 9-10',team:'M17 20v-2a4 4 0 0 0-3-3.9M7 20v-2a4 4 0 0 1 3-3.9M12 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7M21 20v-1.5a3 3 0 0 0-2.2-2.9M3 20v-1.5a3 3 0 0 1 2.2-2.9',me:'M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z',my:'M4 6h16M4 12h16M4 18h10',new:'M12 5v14M5 12h14',inbox:'M3 12h5l2 3h4l2-3h5M5 5h14l2 7v7H3v-7z',radar:'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 12h.01',committee:'M9 12l2 2 4-4M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',followup:'M9 4h6v3H9zM6 5h3M15 5h3v16H6V5M9 13l2 2 4-4',dash:'M4 20V10M10 20V4M16 20v-7M22 20H2',audit:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM12 9v4M12 16h.01',admin:'M16 19v-1a4 4 0 0 0-8 0v1M12 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6M19 19v-1a3 3 0 0 0-2-2.8M17 5.2a3 3 0 0 1 0 5.6',home:'M3 11l9-7 9 7v9H3zM9 20v-6h6v6',login:'M15 3h4v18h-4M10 17l5-5-5-5M15 12H3',staff:'M3 7h18v13H3zM8 7V4h8v3M3 12h18',track:'M11 11m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M21 21l-5-5',faq:'M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01',logout:'M9 21H5V3h4M16 17l5-5-5-5M21 12H9',back:'M15 18l-6-6 6-6',spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',speak:'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6'};
+const ico=(k,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[k]||''}"/></svg>`;
+const AIB=`<span class="aib">${ico('spark',14)}مساعد مُعين الذكي</span>`;
+
+const TOPNAV=[['home','الرئيسية'],['track','تتبّع شكوى'],['faq','الأسئلة الشائعة'],['access','إمكانية الوصول']];
+const NAV={
+ guest:[],
+ beneficiary:[['me','لوحتي'],['my','شكاواي'],['new','تقديم شكوى جديدة'],['track','تتبّع شكوى'],['faq','الأسئلة الشائعة']],
+ triage:[['inbox','قائمة الفرز'],['radar','رادار الشكاوى الجماعية']],
+ researcher:[['inbox','الشكاوى المسندة لي']],
+ committee:[['committee','بانتظار القرار'],['followup','متابعة التنفيذ']],
+ manager:[['dash','لوحة المؤشرات'],['team','أداء الفريق'],['radar','رادار الشكاوى الجماعية'],['inbox','كل الشكاوى'],['followup','متابعة التنفيذ'],['audit','سجل التدقيق']],
+ admin:[['admin','المستخدمون والصلاحيات'],['audit','سجل التدقيق']]};
+const PUBLIC=['home','login','staff','track','faq','access'];
+function renderNav(view){const items=NAV[S.role||'guest'];const u=me();
+ $('#shell').classList.toggle('public',!S.role);
+ $('#topnav').innerHTML=(S.role?'':`<a href="#login" class="navlogin">${ico('login',18)}تسجيل الدخول</a>`)+TOPNAV.filter(([h])=>!(S.role&&h==='home')).map(([h,t])=>`<a href="#${h}" class="${view===h?'on':''}" ${view===h?'aria-current="page"':''}>${t}</a>`).join('');
+ $('#acct').innerHTML=S.role?`<span class="chipuser"><i aria-hidden="true">${esc(u.name.trim()[0])}</i><span><b>${esc(u.name)}</b><br><span class="hint">${esc(ROLES[S.role].n)}</span></span></span>`:'';
+ $('#side').innerHTML=items.map(([h,t])=>`<a href="#${h}" class="${view===h?'on':''}" ${view===h?'aria-current="page"':''}>${ico(h)}${t}</a>`).join('')+(S.role?`<a href="#" id="logout">${ico('logout')}تسجيل الخروج</a>`:'');
+ const lo=$('#logout');if(lo)lo.onclick=e=>{e.preventDefault();setPersona('guest');toast('تم تسجيل الخروج')};
+ const n=S.role?myNotifs().filter(x=>!x.read).length:0;$('#bellN').hidden=!n;$('#bellN').textContent=n;$('#bell').hidden=!S.role}
+
+function render(){const h=(location.hash||'#home').slice(1);const m=h.match(/^(case|c|inc)-(.+)$/);const view=m?m[1]:h,arg=m?m[2]:null;
+ const allowed=S.role?PERMS[S.role].concat(['track','faq','access']):PUBLIC;
+ renderNav(view);window.scrollTo(0,0);stopSpeak();
+ if((view==='login'||view==='staff')&&S.role){location.hash=ROLES[S.role].home;return}
+ if(!allowed.includes(view)){
+  if(!S.role){$('#main').innerHTML='';const st=['inbox','case','committee','followup','dash','radar','admin','audit'].includes(view);(st?V.staff:V.login)('need');return}
+  if(view!=='home'){$('#main').innerHTML=`<div class="card"><h1>غير مصرّح</h1><p>دور «${ROLES[S.role].n}» لا يملك صلاحية فتح هذه الصفحة. يطبق النظام التحكم بالوصول حسب الدور.</p><a class="btn" href="#${ROLES[S.role].home}">العودة</a></div>`;focusMain();return}}
+ if(view==='home'&&S.role){location.hash=ROLES[S.role].home;return}
+ (V[view]||V.home)(arg);focusMain()}
+function focusMain(){const h=$('#main h1');document.title=(h?h.textContent+' — ':'')+'مُعين';if(document.activeElement&&document.activeElement!==document.body&&!$('#main').contains(document.activeElement)&&document.activeElement.closest('#side,.foot'))$('#main').focus({preventScroll:true})}
+window.addEventListener('hashchange',render);
+
+/* shared widgets */
+function tracker(c){const cur=c.status==='waiting'?'study':c.status==='reopened'?'committee':c.status;const i=STEPS.indexOf(cur);
+ if(c.status==='rejected')return `<div class="note bad">رُفضت الشكوى شكلياً: ${esc(c.rejectReason)}</div>`;
+ return `<ol class="trk" aria-label="مراحل الشكوى: المرحلة الحالية ${STATUS[cur].n}">${STEPS.map((s,k)=>`<li class="${k<i?'done':k===i?'now':''}" ${k===i?'aria-current="step"':''}><i></i><span>${STATUS[s].n}</span></li>`).join('')}</ol>`}
+function statusSpeech(c){const q=DB.reqs.filter(x=>x.cid===c.id&&x.target==='beneficiary'&&x.status==='open');
+ return `شكواك رقم ${c.no.split('-').pop()} ضد ${provName(c.prov)} حالتها الآن ${STATUS[c.status].n}. ${['closed','rejected'].includes(c.status)?'':'الموعد المتوقع للمعالجة '+fmtD(slaDue(c))+'.'} ${q.length?'مطلوب منك الرد على طلب إيضاح من الباحث.':''} ${c.decision?'القرار: '+c.decision.outcome+'.':''}`}
+function slaPill(c){if(['closed','rejected'].includes(c.status)){const d=daysBetween(c.created,c.closed);return `<span class="pill ${d<=PRI[c.pri].d?'ok':'bad'}">${d<=PRI[c.pri].d?'أُنجزت في '+cnt(d,'يوم','g'):'تجاوزت المدة: '+cnt(d,'يوم')}</span>`}
+ const l=slaLeft(c);return `<span class="pill ${l<0?'bad':l<=3?'warn':'ok'}">${l<0?'متأخرة '+cnt(-l,'يوم','g'):l===0?'ينتهي اليوم':'متبقٍ '+cnt(l,'يوم')}</span>`}
+function fileList(files){return files.length?`<ul class="files">${files.map(f=>`<li><b>${esc(f.name)}</b> <span class="hint">${Math.round((f.size||0)/1024)} ك.ب — ${esc(f.by||'')} — ${fmtD(f.ts)}</span></li>`).join('')}</ul>`:'<p class="hint">لا توجد مرفقات.</p>'}
+function readFiles(input){return[...input.files].filter(f=>f.size<=10*1048576).map(f=>({name:f.name,size:f.size,type:f.type||'file'}))}
+function highlight(text,words){let h=esc(text);words.forEach(w=>{if(w.length>1)h=h.split(esc(w)).join(`<mark class="kw">${esc(w)}</mark>`)});return h}
+function timeline(cid,staffView){const pub=['تقديم الشكوى','إرفاق مستندات','بدء الفرز','إسناد لباحث','بدء الدراسة','طلب إفادة','ورود إفادة','رفع للجنة المختصة','إصدار القرار','تنفيذ إجراء','إغلاق الشكوى','رفض شكلي','تقديم تظلم','تقييم الخدمة'];
+ const ev=DB.audit.filter(e=>e.cid===cid&&(staffView||pub.includes(e.action)));
+ return `<ol class="tl">${ev.map(e=>`<li><b>${esc(e.action)}</b>${e.details&&(staffView||!['طلب إفادة','إسناد لباحث'].includes(e.action))?` — <span>${esc(e.details.slice(0,140))}</span>`:''}<div class="hint">${fmtDT(e.ts)}${staffView?` · ${esc(e.actor)} · <code title="${e.hash}">#${e.hash.slice(0,10)}</code>`:''}</div></li>`).join('')}</ol>`}
+
+/* ===== views1.js : public pages + beneficiary views ===== */
+const V={};
+let LOGIN_TAB=null,TRACK_NO='';const LOCK={n:0,until:0};
+const FAQ=[['من يمكنه تقديم شكوى؟','المواطن والمقيم والزائر. يدخل المواطن والمقيم عبر النفاذ الوطني الموحد، ويدخل الزائر برمز تحقق على جواله.'],
+ ['هل أقدّم الشكوى للهيئة مباشرة؟','قدّم شكواك أولاً لدى مقدم الخدمة واحتفظ برقم التذكرة. إن لم تُحل خلال 7 أيام، أو رفض مقدم الخدمة فتح تذكرة، قدّمها هنا.'],
+ ['كم تستغرق معالجة الشكوى؟','بين 10 و30 يوماً حسب أولويتها، ويظهر لك الموعد المتوقع فور التقديم. الحالات الحساسة (مثل التأثير على التواصل مع الإسعاف) أولويتها عالية.'],
+ ['كيف أتابع شكواي؟','من «لوحتي» بعد الدخول، أو من «تتبّع شكوى» دون تسجيل دخول: برقم الشكوى وآخر 4 أرقام من هويتك، ثم رمز تحقق يصل إلى جوالك المسجل. تصلك الإشعارات أيضاً برسالة نصية.'],
+ ['ماذا لو لم أقتنع بالقرار؟','يمكنك تقديم تظلم مسبب خلال 10 أيام من إغلاق الشكوى، فتعود للجنة المختصة لإعادة النظر.'],
+ ['ما دور الذكاء الاصطناعي؟','يقترح تصنيف الشكوى ويساعدك على كتابتها كاملة، ويلخصها للموظف. القرار دائماً لموظفي الهيئة واللجنة المختصة.']];
+const faqHtml=(n)=>`<div class="faq">${FAQ.slice(0,n||FAQ.length).map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
+
+V.home=()=>{
+ $('#main').innerHTML=`
+<section class="hero2" aria-labelledby="h-hero"><p class="pill">منصة الشكاوى ضد مقدمي خدمات الاتصالات والإنترنت</p>
+<h1 id="h-hero" class="mt1">مشكلتك مع مقدم الخدمة لم تُحل؟ <em>مُعين</em> يوصل صوتك للهيئة</h1>
+<p class="lead">قدّم شكواك في دقائق، وتابعها خطوة بخطوة حتى صدور القرار وتنفيذه.</p></section>
+<div class="entry">
+ <section class="card entrycard main" aria-labelledby="h-login"><span class="ic">${ico('login',24)}</span><h2 id="h-login">تسجيل الدخول</h2><p class="hint">للمواطن والمقيم والزائر، لتقديم شكوى ومتابعة شكاواك.</p>
+  <a class="btn big" href="#login" data-m="nafath">${ico('staff',22)}الدخول عبر النفاذ الوطني الموحد</a>
+  <a class="btn ghost big" href="#login" data-m="otp">${ico('faq',22)}زائر؟ الدخول برمز تحقق على الجوال</a>
+  <a class="hint" href="#login" data-m="mail">أو الدخول بالبريد الإلكتروني وكلمة المرور</a></section>
+ <section class="card entrycard" aria-labelledby="h-qt"><span class="ic">${ico('track',24)}</span><h2 id="h-qt">تتبّع شكوى بسرعة</h2><p class="hint">دون تسجيل دخول، برقم الشكوى وآخر 4 أرقام من الهوية، مع رمز تحقق يصل جوالك.</p>
+  <form id="qt" novalidate><label for="qn">رقم الشكوى</label><input id="qn" dir="ltr" placeholder="CMP-2026-00275" autocomplete="off"><button class="btn ghost mt1" style="width:100%">متابعة التتبّع</button></form></section>
+ <section class="card entrycard" aria-labelledby="h-st"><span class="ic">${ico('inbox',24)}</span><h2 id="h-st">موظفو الهيئة</h2><p class="hint">الفرز والدراسة والقرار والمتابعة ولوحة المؤشرات وأداء الفريق.</p><a class="btn ghost big" href="#staff">دخول موظفي الهيئة</a></section>
+</div>
+<div class="sechead"><div><h2>رحلة الشكوى</h2><p>5 مراحل واضحة، وتعرف في كل لحظة أين وصلت شكواك</p></div></div>
+<ol class="journey">${[['التقديم','دخول آمن، ومساعد ذكي يساعدك على كتابة شكوى مكتملة'],['الفرز والتوجيه','تصل الشكوى للفريق المختص خلال يوم عمل'],['الدراسة','الباحث يطلب إفادة مقدم الخدمة والمستندات'],['القرار','لجنة مختصة تصدر قراراً مسبباً'],['التنفيذ والإغلاق','نتابع تنفيذ القرار حتى الإغلاق وتقييمك للخدمة']].map((x,i)=>`<li><b>${i+1}</b><strong>${x[0]}</strong><span>${x[1]}</span></li>`).join('')}</ol>
+<div class="sechead"><div><h2>الخدمات الرقمية</h2><p>خدمات منصة مُعين للأفراد وموظفي الهيئة</p></div><span class="sp"></span><a class="btn ghost" href="#faq">الأسئلة الشائعة</a></div>
+<div class="tabsline" role="tablist" aria-label="فئات الخدمات"><button role="tab" aria-selected="true" data-sv="ind">للأفراد</button><button role="tab" aria-selected="false" data-sv="staff">لموظفي الهيئة</button></div>
+<div class="svc" id="svcs"></div>
+<div class="sechead"><div><h2>الذكاء الاصطناعي في خدمتك</h2><p>يقترح ويساعد، والقرار دائماً لموظفي الهيئة</p></div></div>
+<div class="g2x">${[['spark','يفهم شكواك بلغتك','اكتب بالفصحى أو باللهجة، ويقترح المساعد التصنيف والفريق المختص ويوضح الكلمات التي اعتمد عليها.'],['followup','يتأكد أن شكواك مكتملة','مؤشر يخبرك بما ينقص شكواك (المبلغ، المدة، التذكرة، المستندات) قبل إرسالها.'],['radar','يكتشف الأعطال الجماعية','إن اشتكى جيرانك من المشكلة نفسها، تُجمع الشكاوى في حادثة واحدة وتُعالج أسرع.'],['inbox','يختصر وقت الموظف','ملخص فوري لكل شكوى، وحالات سابقة مشابهة ونتائجها، وصياغة جاهزة لطلب الإفادة.']].map(x=>`<div class="card row" style="align-items:flex-start;flex-wrap:nowrap"><span class="ic">${ico(x[0],24)}</span><div><h3>${x[1]}</h3><p class="hint" style="margin:0">${x[2]}</p></div></div>`).join('')}</div>
+<div class="sechead"><div><h2>الأسئلة الشائعة</h2></div><span class="sp"></span><a class="btn ghost" href="#faq">عرض الكل</a></div>${faqHtml(3)}`;
+ document.querySelectorAll('[data-m]').forEach(a=>a.onclick=()=>{LOGIN_TAB=a.dataset.m});
+ $('#qt').onsubmit=e=>{e.preventDefault();TRACK_NO=$('#qn').value.trim();location.hash='track'};
+ const SV={ind:[['new','تقديم شكوى','قدّم شكوى ضد مقدم خدمة اتصالات أو إنترنت لم يعالج مشكلتك.','#login'],['track','تتبّع شكوى','اعرف حالة شكواك برقمها دون تسجيل دخول، واستمع لها بصوت عالٍ.','#track'],['me','لوحة المستفيد','شكاواك، والمطلوب منك، والتحديثات، وحالة الخدمة في حيك.','#login'],['faq','الأسئلة الشائعة','الأهلية، والمدد، والتظلم، ودور الذكاء الاصطناعي.','#faq']],
+  staff:[['inbox','الفرز والتوجيه','قائمة الشكاوى الجديدة واقتراحات التوجيه الذكية.','#staff'],['committee','قرارات اللجنة','دراسة الملف وإصدار القرار المسبب ومتابعة تنفيذه.','#staff'],['dash','لوحة المؤشرات','أداء مقدمي الخدمة ومدد المعالجة ورؤى أسبوعية.','#staff'],['radar','رادار الشكاوى الجماعية','خريطة الأحياء والحوادث الجماعية النشطة.','#staff']]};
+ const drawSv=k=>{$('#svcs').innerHTML=SV[k].map(x=>`<a class="svccard" href="${x[3]}"><span class="ic">${ico(x[0],24)}</span><h3>${x[1]}</h3><p>${x[2]}</p><span class="go" aria-hidden="true">${ico('back',20)}</span></a>`).join('');document.querySelectorAll('[data-sv]').forEach(b=>b.setAttribute('aria-selected',b.dataset.sv===k))};
+ document.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>drawSv(b.dataset.sv));drawSv('ind')};
+
+/* ---- beneficiary dashboard ---- */
+V.me=()=>{const u=me();const mine=DB.complaints.filter(c=>c.user===u.id).sort((a,b)=>b.created-a.created);const open=mine.filter(c=>!['closed','rejected'].includes(c.status));
+ const reqs=DB.reqs.filter(q=>q.target==='beneficiary'&&q.status==='open'&&mine.some(c=>c.id===q.cid));
+ const toRate=mine.filter(c=>c.status==='closed'&&!c.rating);const canAppeal=mine.filter(c=>c.status==='closed'&&!c.appeal&&c.decision&&(NOW()-c.closed)<DB.settings.appealDays*DAY);
+ const closed=mine.filter(c=>c.status==='closed');const avg=closed.length?closed.reduce((a,c)=>a+(c.closed-c.created)/DAY,0)/closed.length:0;
+ const dist=(()=>{const m={};mine.forEach(c=>m[c.district]=(m[c.district]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])[0]?.[0]})();
+ const incs=dist?DB.incidents.filter(i=>i.status==='open'&&i.district===dist):[];const wk=dist?DB.complaints.filter(c=>c.district===dist&&c.created>NOW()-7*DAY):[];
+ const lastN=c=>myNotifs().filter(n=>n.cid===c.id).sort((a,b)=>b.ts-a.ts)[0];
+ const tasks=[...reqs.map(q=>{const c=getC(q.cid);return `<a class="task" href="#c-${c.id}"><span class="ic" style="background:var(--warnbg);color:var(--warn)">${ico('faq',20)}</span><div><b>الرد على طلب إيضاح</b><span>${esc(q.q.slice(0,90))}… · <span dir="ltr">${c.no}</span> · آخر موعد ${fmtD(q.due)}</span></div></a>`}),
+  ...toRate.map(c=>`<a class="task" href="#c-${c.id}"><span class="ic">${ico('spark',20)}</span><div><b>قيّم تجربتك</b><span>أُغلقت الشكوى <span dir="ltr">${c.no}</span>. رأيك يحسّن الخدمة.</span></div></a>`),
+  ...canAppeal.map(c=>`<a class="task" href="#c-${c.id}"><span class="ic">${ico('committee',20)}</span><div><b>يمكنك التظلم حتى ${fmtD(c.closed+DB.settings.appealDays*DAY)}</b><span>إن لم تقتنع بقرار الشكوى <span dir="ltr">${c.no}</span>.</span></div></a>`)];
+ $('#main').innerHTML=`<div class="welcome"><span class="avatar" aria-hidden="true">${esc(u.name.trim()[0])}</span><div class="sp"><h1>مرحباً ${esc(u.name.split(' ')[0])}</h1><p>${esc(u.kind)} · دخول عبر ${esc(u.auth)}</p></div><a class="btn" href="#new">${ico('new')}تقديم شكوى جديدة</a></div>
+ <div class="grid g4">${[[mine.length,'إجمالي شكاواي',''],[open.length,'شكاوى مفتوحة',open.length?'أقرب موعد '+fmtD(Math.min(...open.map(slaDue))):'لا توجد'],[reqs.length,'بانتظار ردي',reqs.length?'يرجى الرد قبل انتهاء المهلة':'لا يوجد مطلوب'],[closed.length,'شكاوى مغلقة',closed.length?'متوسط المعالجة '+avg.toFixed(0)+' يوم':'']].map(k=>`<div class="card kpi"><b>${k[0]}</b><span>${k[1]}</span><span class="hint">${k[2]}</span></div>`).join('')}</div>
+ <div class="dashgrid"><div class="grid">
+  <section class="card" aria-labelledby="h-tasks"><div class="row"><h2 id="h-tasks" class="sp">مطلوب منك</h2><span class="pill ${tasks.length?'warn':'ok'}">${tasks.length}</span></div>${tasks.join('')||'<p class="hint">لا يوجد شيء مطلوب منك الآن.</p>'}</section>
+  <section class="card" aria-labelledby="h-cur"><div class="row"><h2 id="h-cur" class="sp">شكاواي الحالية</h2><a href="#my">عرض كل الشكاوى</a></div>${open.length?open.map(c=>`<a class="card ccard mt1" href="#c-${c.id}"><div class="row"><b dir="ltr">${c.no}</b>${pill(c.status)}<span class="sp"></span>${slaPill(c)}</div><p style="margin:6px 0 0">${esc(catName(c.cat))} — ${esc(provName(c.prov))}</p>${tracker(c)}${(n=>n?`<p class="lastupd">${ico('spark',14)}<span><b>آخر تحديث:</b> ${esc(n.msg.length>90?n.msg.slice(0,90)+'…':n.msg)} <span class="hint">· ${fmtD(n.ts)}</span></span></p>`:'')(lastN(c))}</a>`).join(''):'<p class="hint">لا توجد شكاوى مفتوحة.</p>'}</section>
+ </div><div class="grid">
+  <section class="card" aria-labelledby="h-qa"><h2 id="h-qa">إجراءات سريعة</h2><div class="qa"><a href="#new">${ico('new')}تقديم شكوى</a><a href="#track">${ico('track')}تتبّع شكوى</a><a href="#my">${ico('my')}كل شكاواي</a><a href="#faq">${ico('faq')}حقوقك والأسئلة الشائعة</a></div></section>
+  <section class="card" aria-labelledby="h-area"><h2 id="h-area">حالة الخدمة في حيّك</h2>${dist?`<p class="hint">حي ${esc(dist)} · آخر 7 أيام</p>${incs.length?incs.map(i=>`<div class="note bad">حادثة جماعية: ${esc(catName(i.cat))} لدى ${esc(provName(i.prov))} (${cnt(i.members.length,'شكوى')}). الهيئة تتابعها مع مقدم الخدمة.</div>`).join(''):'<div class="note ok">لا توجد أعطال جماعية مسجلة في حيك حالياً.</div>'}<p class="mt1" style="margin-bottom:0">الشكاوى المسجلة من الحي هذا الأسبوع: ${wk.length}.</p>`:'<p class="hint">ستظهر هنا حالة الخدمة في حيك بعد أول شكوى.</p>'}</section>
+ </div></div>`};
+V.faq=()=>{$('#main').innerHTML=`<div class="pagehead"><h1>حقوقك والأسئلة الشائعة</h1></div><section class="card" aria-labelledby="h-rights"><h2 id="h-rights">حقوقك كمستفيد</h2><ul class="rights"><li><b>المعالجة في وقت محدد:</b> تُعالج شكواك خلال ${cnt(PRI.high.d,'يوم','g')} للحالات العاجلة، و${cnt(PRI.med.d,'يوم','g')} للمتوسطة، و${cnt(PRI.low.d,'يوم','g')} كحد أقصى.</li><li><b>معرفة الأسباب:</b> تعرف قرار الهيئة وأسبابه والإجراء المطلوب من مقدم الخدمة.</li><li><b>التظلم:</b> يحق لك التظلم خلال ${cnt(DB.settings.appealDays,'يوم','g')} من إغلاق الشكوى.</li><li><b>الخصوصية:</b> لا تُشارك بياناتك إلا مع مقدم الخدمة المعني ولغرض دراسة الشكوى.</li></ul></section><h2 class="mt1">الأسئلة الشائعة</h2><div class="card">${faqHtml()}</div>`};
+V.access=()=>{$('#main').innerHTML=`<h1>بيان إمكانية الوصول</h1><div class="card"><p>صُمم مُعين ليستخدمه الجميع، بمن فيهم ذوو الإعاقة البصرية والحركية وكبار السن، استرشاداً بمعايير WCAG 2.1 ومبادئ نظام التصميم الموحد للمنصات الحكومية.</p>
+<h2>ما يوفره النظام</h2><ul><li>أدوات الوصول أعلى كل صفحة: تكبير الخط، تباين عالٍ، تدرج رمادي لعمى الألوان، تباعد أوسع للقراءة، إبراز الروابط، إيقاف الحركة.</li><li>قراءة الصفحة بصوت عالٍ بالعربية، وزر «استمع لحالة شكواك» في صفحة الشكوى والتتبّع.</li><li>توافق مع قارئات الشاشة: عناوين مرتبة، وتسميات لكل حقل وزر، وإعلان الرسائل الفورية تلقائياً، ورابط «انتقل إلى المحتوى الرئيسي».</li><li>استخدام كامل بلوحة المفاتيح مع مؤشر تركيز واضح.</li><li>أهداف لمس لا تقل عن 44 بكسل، وتصميم يعمل على الجوال.</li><li>رسائل الأخطاء تُجمع أعلى النموذج مع روابط تنقلك إلى الحقل المطلوب.</li></ul>
+<p class="hint">ملاحظة: قراءة النص بصوت عالٍ تعتمد على الأصوات العربية المثبتة في جهازك.</p></div>`};
+
+V.login=(need)=>{let tab=LOGIN_TAB||'nafath';LOGIN_TAB=null;let otp=null,nafN=null;const box=document.createElement('div');
+ const draw=()=>{box.innerHTML=`${need?'<div class="note warn" role="alert">سجّل الدخول للمتابعة.</div>':''}<div class="portal"><div class="card login"><h1>دخول المستفيدين</h1><p class="hint">للمواطن والمقيم والزائر. اختر الوسيلة المناسبة لك.</p>
+ <div class="tabs" role="tablist" aria-label="وسيلة الدخول">${[['nafath','النفاذ الوطني الموحد'],['otp','رمز تحقق للجوال'],['mail','البريد وكلمة المرور']].map(([k,t])=>`<button role="tab" aria-selected="${tab===k}" data-t="${k}">${t}</button>`).join('')}</div>
+ ${tab==='nafath'?`<label for="nid">رقم الهوية الوطنية أو الإقامة</label><input id="nid" inputmode="numeric" maxlength="10" value="1012345482" dir="ltr" autocomplete="off">
+  ${nafN?`<div class="note ok big" role="status">افتح تطبيق نفاذ واختر الرقم <b>${nafN}</b></div><button class="btn" id="nafOk">محاكاة الموافقة من تطبيق نفاذ</button>`:`<button class="btn mt1" id="nafGo">متابعة عبر نفاذ</button>`}`:''}
+ ${tab==='otp'?`<label for="ph">رقم الجوال</label><input id="ph" inputmode="tel" value="0551234567" dir="ltr" autocomplete="tel"><label for="kind">الفئة</label><select id="kind"><option>زائر</option><option>مقيم</option><option>مواطن</option></select><label for="nm">الاسم</label><input id="nm" value="Maria Santos" autocomplete="name">
+  ${otp?`<label for="code">رمز التحقق المرسل إلى جوالك</label><input id="code" inputmode="numeric" maxlength="4" dir="ltr" autocomplete="one-time-code"><button class="btn mt1" id="otpOk">تحقق ودخول</button>`:`<button class="btn mt1" id="otpGo">إرسال رمز التحقق</button>`}`:''}
+ ${tab==='mail'?`<label for="em">البريد الإلكتروني</label><input id="em" type="email" value="noura@example.com" dir="ltr" autocomplete="email"><label for="pw">كلمة المرور</label><input id="pw" type="password" value="demo1234" autocomplete="current-password"><button class="btn mt1" id="mailGo">دخول</button>`:''}</div>
+ <div class="card"><h2>للتجربة</h2><p>البيانات معبأة مسبقاً بحساب المستفيدة «نورة الشهري»: هوية <b dir="ltr">1012345482</b>، أو البريد <b dir="ltr">noura@example.com</b> بكلمة المرور <b dir="ltr">demo1234</b>.</p><p class="hint">النفاذ الوطني والرسائل النصية خدمات محاكاة في هذا النموذج.</p><p>موظف في الهيئة؟ <a href="#staff">دخول موظفي الهيئة</a></p></div></div>`;
+ box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw();box.querySelector(`[data-t=${tab}]`).focus()});
+ const g=id=>box.querySelector('#'+id);
+ if(g('nafGo'))g('nafGo').onclick=()=>{const v=g('nid').value.trim();if(!/^[12]\d{9}$/.test(v))return toast('رقم الهوية يجب أن يكون 10 أرقام ويبدأ بـ 1 أو 2');nafN=10+Math.floor(Math.random()*89);draw();g('nafOk').focus()};
+ if(g('nafOk'))g('nafOk').onclick=()=>{const v=g('nid').value.trim();if(v==='1012345482')return setPersona('U1');const u={id:'U'+(DB.users.length+1),name:'مستفيد عبر نفاذ',kind:v[0]==='1'?'مواطن':'مقيم',idno:v.slice(0,2)+'••••'+v.slice(-4),phone:'',email:'',auth:'نفاذ'};DB.users.push(u);save();setPersona(u.id)};
+ if(g('otpGo'))g('otpGo').onclick=()=>{if(!/^05\d{8}$/.test(g('ph').value.trim()))return toast('أدخل رقم جوال سعودي صحيح يبدأ بـ 05');otp=String(1000+Math.floor(Math.random()*8999));draw();g('code').focus();toast('رسالة نصية (محاكاة): رمز التحقق '+otp)};
+ if(g('otpOk'))g('otpOk').onclick=()=>{if(g('code').value.trim()!==otp)return toast('رمز التحقق غير صحيح');const p=g('ph').value.trim();const u={id:'U'+(DB.users.length+1),name:g('nm').value.trim()||'مستفيد',kind:g('kind').value,idno:'—',phone:p.slice(0,2)+'•••••'+p.slice(-3),email:'',auth:'رمز تحقق'};DB.users.push(u);save();setPersona(u.id)};
+ if(g('mailGo'))g('mailGo').onclick=()=>{if(g('em').value.trim()==='noura@example.com'&&g('pw').value==='demo1234')return setPersona('U1');toast('بيانات الدخول غير صحيحة')}};
+ draw();$('#main').innerHTML='';$('#main').append(box)};
+
+V.staff=(need)=>{$('#main').innerHTML=`${need?'<div class="note warn" role="alert">هذه الصفحة لموظفي الهيئة. سجّل الدخول للمتابعة.</div>':''}<div class="portal"><form class="card" id="sf" novalidate><h1>دخول موظفي الهيئة</h1><p class="hint">لكل موظف صلاحيات حسب دوره، ولا تظهر له إلا الشاشات والإجراءات المخوّل بها.</p>
+ <div id="serr"></div><label for="su">اسم المستخدم</label><input id="su" dir="ltr" autocomplete="username"><label for="sp">كلمة المرور</label><input id="sp" type="password" autocomplete="current-password"><button class="btn mt1">دخول</button></form>
+ <div class="card demoacc"><h2>حسابات تجريبية للتقييم</h2><p class="hint">كلمة المرور لجميع الحسابات: <b dir="ltr">${DEMO_PW}</b>. اضغط «استخدام» لتعبئة البيانات.</p>
+ <table><thead><tr><th>الدور والموظف</th><th>اسم المستخدم</th><th><span class="hint">تعبئة</span></th></tr></thead><tbody>${ACCOUNTS.map(([u,id])=>{const s=DB.staff.find(x=>x.id===id);return `<tr><td><b>${ROLES[s.role].n}</b><div class="hint">${esc(s.name)}${s.team?' · '+esc(teamName(s.team)):''}</div></td><td dir="ltr" style="text-align:right"><code>${u}</code></td><td><button class="btn ghost sm" data-u="${u}" aria-label="استخدام حساب ${ROLES[s.role].n}">استخدام</button></td></tr>`}).join('')}</tbody></table></div></div>`;
+ document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{$('#su').value=b.dataset.u;$('#sp').value=DEMO_PW;$('#sf button').focus()});
+ $('#sf').onsubmit=e=>{e.preventDefault();const a=ACCOUNTS.find(x=>x[0]===$('#su').value.trim());
+  if(!a||$('#sp').value!==DEMO_PW){$('#serr').innerHTML='<div class="errsum" role="alert"><h2>تعذر تسجيل الدخول</h2>اسم المستخدم أو كلمة المرور غير صحيحة.</div>';return}
+  setPersona(a[1]);toast('مرحباً '+me().name)}};
+
+V.track=()=>{let c=null,code=null;
+ $('#main').innerHTML=`<div class="pagehead"><h1>تتبّع شكوى</h1><p>دون تسجيل دخول. لحماية بياناتك نتحقق منك بخطوتين: آخر 4 أرقام من الهوية، ثم رمز يصل إلى جوالك المسجل.</p></div>
+ <div class="portal"><div class="card" id="tbox"></div><div id="tres" aria-live="polite"></div></div>`;
+ const locked=()=>LOCK.until>NOW();
+ const fail=m=>{LOCK.n++;if(LOCK.n>=5){LOCK.until=NOW()+15*60000;LOCK.n=0}
+  $('#terr').innerHTML=`<div class="errsum" role="alert"><h2>${locked()?'تم إيقاف التتبّع مؤقتاً':'تعذر التحقق'}</h2>${locked()?'تجاوزت 5 محاولات خاطئة. حاول مرة أخرى بعد 15 دقيقة، أو سجّل الدخول.':esc(m)+` (المحاولات المتبقية: ${5-LOCK.n})`}</div>`};
+ const step1=()=>{$('#tbox').innerHTML=`<form id="tf" novalidate><div id="terr"></div><span class="pill">الخطوة 1 من 2</span><label for="tn">رقم الشكوى</label><input id="tn" dir="ltr" placeholder="CMP-2026-00275" autocomplete="off" value="${esc(TRACK_NO)}"><label for="ti">آخر 4 أرقام من الهوية أو الإقامة</label><input id="ti" dir="ltr" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn mt1" style="width:100%">التالي</button><p class="hint mt1">للتجربة: CMP-2026-00275 مع 5482.</p></form>`;if(TRACK_NO)$('#ti').focus();
+  if(locked())$('#terr').innerHTML='<div class="errsum" role="alert"><h2>تم إيقاف التتبّع مؤقتاً</h2>حاول بعد 15 دقيقة.</div>';
+  $('#tf').onsubmit=e=>{e.preventDefault();TRACK_NO='';if(locked())return;const no=$('#tn').value.trim().toUpperCase(),d=$('#ti').value.trim();const x=DB.complaints.find(z=>z.no===no);const u=x&&DB.users.find(z=>z.id===x.user);
+   if(!/^\d{4}$/.test(d))return $('#terr').innerHTML='<div class="errsum" role="alert"><h2>أدخل 4 أرقام</h2></div>';
+   if(!x||!u||!u.idno.endsWith(d))return fail('رقم الشكوى أو أرقام الهوية غير مطابقة');
+   c=x;code=String(1000+Math.floor(Math.random()*8999));toast('رسالة نصية (محاكاة): رمز التتبّع '+code);step2(u)}};
+ const step2=u=>{$('#tbox').innerHTML=`<form id="tf2" novalidate><div id="terr"></div><span class="pill">الخطوة 2 من 2</span><p class="mt1">أرسلنا رمز تحقق إلى الجوال المسجل <b dir="ltr">${esc(u.phone||'05•••••')}</b>.</p><label for="tc">رمز التحقق</label><input id="tc" dir="ltr" inputmode="numeric" maxlength="4" autocomplete="one-time-code"><button class="btn mt1" style="width:100%">عرض الحالة</button><button type="button" class="btn ghost mt1" style="width:100%" id="tback">رجوع</button></form>`;$('#tc').focus();
+  $('#tback').onclick=step1;
+  $('#tf2').onsubmit=e=>{e.preventDefault();if(locked())return;if($('#tc').value.trim()!==code)return fail('رمز التحقق غير صحيح');LOCK.n=0;
+   $('#tres').innerHTML=`<div class="card"><div class="row"><h2 class="sp" dir="ltr" style="text-align:right">${c.no}</h2>${pill(c.status)}</div>${tracker(c)}<p class="mt1">${esc(catName(c.cat))} — ${esc(provName(c.prov))}</p>${!['closed','rejected'].includes(c.status)?`<p>الموعد المتوقع للمعالجة: <b>${fmtD(slaDue(c))}</b></p>`:''}<button class="btn ghost speak" id="say">${ico('speak')}استمع لحالة الشكوى</button><p class="hint mt1">لعرض التفاصيل والرد على الطلبات، <a href="#login">سجّل الدخول</a>.</p></div>`;
+   $('#say').onclick=()=>speak(statusSpeech(c));$('#tbox').innerHTML=`<div class="note ok" role="status"><b>تم التحقق ✓</b><br>تُعرض حالة الشكوى فقط دون أي بيانات شخصية. تنتهي الجلسة عند مغادرة الصفحة.</div><button class="btn ghost mt1" id="tagain" style="width:100%">تتبّع شكوى أخرى</button>`;$('#tagain').onclick=()=>{$('#tres').innerHTML='';step1()}}};
+ step1()};
+V.my=()=>{const u=me();const all=DB.complaints.filter(c=>c.user===u.id);let f='all',so='new';const MS={new:['الأحدث',(a,b)=>b.created-a.created],old:['الأقدم',(a,b)=>a.created-b.created],due:['الأقرب لانتهاء المدة',(a,b)=>slaLeft(a)-slaLeft(b)]};
+ const draw=()=>{const l=all.filter(c=>f==='all'||(f==='open'?!['closed','rejected'].includes(c.status):['closed','rejected'].includes(c.status))).sort(MS[so][1]);
+  $('#list').innerHTML=l.map(c=>`<a class="card ccard" href="#c-${c.id}"><div class="row"><b dir="ltr">${c.no}</b>${pill(c.status)}<span class="sp"></span><span class="hint">${fmtD(c.created)}</span></div><p style="margin:6px 0 0">${esc(catName(c.cat))} — ${esc(provName(c.prov))}</p><p class="hint clip">${esc(c.desc)}</p>${tracker(c)}</a>`).join('')||'<div class="card"><p>لا توجد شكاوى.</p></div>';
+  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-selected',b.dataset.f===f))};
+ $('#main').innerHTML=`<div class="row pagehead"><div class="sp"><h1>شكاواي</h1><p>${cnt(all.length,'شكوى')}</p></div><a class="btn" href="#new">${ico('new')}تقديم شكوى جديدة</a></div>
+ <div class="tabsline" role="tablist" aria-label="تصفية الشكاوى"><button role="tab" data-f="all">الكل</button><button role="tab" data-f="open">المفتوحة</button><button role="tab" data-f="done">المغلقة</button></div><div class="sortbar"><label for="msort">ترتيب حسب</label><select id="msort">${Object.entries(MS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></div><div class="grid" id="list"></div>`;
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;draw()});$('#msort').onchange=e=>{so=e.target.value;draw()};draw()};
+
+/* ---- complaint wizard: the beneficiary writes freely, the AI fills the form and explains each choice ---- */
+const EXAMPLES=['من أسبوع النت عندي في حي الملز بطيء جداً مع فايبرنت، دافع على باقة 500 ميقا وما توصل 20، تواصلت معهم ورقم البلاغ TK-482915 وما سووا شيء','انخصم مني 75 ريال من سحاب على خدمة محتوى ما اشتركت فيها، كلمتهم ورفضوا يفتحون بلاغ'];
+V.new=()=>{const F={step:0,prov:'',ticket:'',ticketRes:null,refused:false,desc:'',cat:'',district:'',files:[],ok:false,ai:{},by:{}};
+ const STEPS_N=['اكتب مشكلتك','راجع ما عبّأه المساعد','المستندات','المراجعة والإرسال'];
+ $('#main').innerHTML=`<div class="pagehead"><h1>تقديم شكوى جديدة</h1><p>اكتب مشكلتك بكلامك، والمساعد الذكي يعبّي النموذج عنك ويوضح لك سبب كل اختيار. تقدر تعدّل أي شيء.</p></div><div class="newgrid"><div><ol class="steps" id="stp"></ol><form class="card" id="f" novalidate><div id="es"></div><div id="body"></div><div class="row mt1"><button type="button" class="btn ghost" id="prev">السابق</button><span class="sp"></span><button class="btn" id="next">التالي</button></div></form></div>
+ <aside class="aibox aside" aria-live="polite" aria-label="مساعد مُعين الذكي"><div id="ai"></div></aside></div>`;
+ const g=id=>$('#'+id);
+ const sync=()=>{if(g('prov'))F.prov=g('prov').value;if(g('tk'))F.ticket=g('tk').value.trim();if(g('ref'))F.refused=g('ref').checked;if(g('desc'))F.desc=g('desc').value;if(g('cat'))F.cat=g('cat').value;if(g('dist'))F.district=g('dist').value;if(g('ok'))F.ok=g('ok').checked};
+ // apply AI extraction: only fills fields the user has not set by hand
+ const fill=()=>{const x=AI.extract(F.desc);F.ai=x;
+  if(x.prov&&F.by.prov!=='me'){F.prov=x.prov.v;F.by.prov='ai'}
+  if(x.ticket&&F.by.tk!=='me'){F.ticket=x.ticket.v;F.by.tk='ai';F.ticketRes=providerTicketLookup(F.prov,F.ticket)}
+  if(x.refused&&F.by.tk!=='me'){F.refused=true;F.by.tk='ai'}
+  if(x.district&&F.by.dist!=='me'){F.district=x.district.v;F.by.dist='ai'}
+  if(x.cat&&F.by.cat!=='me'){F.cat=x.cat.v;F.by.cat='ai'}};
+ const tag=(k,why,empty)=>F.by[k]==='me'?`<p class="why me">${ico('edit',14)}عدّلتَه بنفسك</p>`:F.by[k]==='ai'?`<p class="why">${ico('spark',14)}عبّأه المساعد: ${esc(why||'')}</p>`:`<p class="why miss">${ico('spark',14)}${esc(empty)}</p>`;
+ const aiPanel=()=>{const t=F.desc.trim();const q=AI.quality({...F,ticketOk:F.ticketRes&&F.ticketRes.found});
+  let h=`${AIB}<h3 class="mt1">${F.step===0?'كيف أساعدك؟':'اكتمال شكواك'}</h3>`;
+  if(F.step===0&&t.length<12)h+=`<ol class="howai"><li>اكتب مشكلتك بلهجتك أو سجّلها بصوتك.</li><li>أستخرج مقدم الخدمة ورقم التذكرة والحي والتصنيف.</li><li>أعبّي النموذج وأوضح سبب كل اختيار، وأنت تراجع وتعدّل.</li></ol><p class="hint">جرّب أحد الأمثلة تحت مربع الكتابة.</p>`;
+  else{h+=`<p class="hint">${q.score} من ${q.max}</p><div class="meter" aria-hidden="true">${q.checks.map(c=>`<i class="${c[1]?'on':''}"></i>`).join('')}</div><ul class="chk2">${q.checks.map(c=>`<li class="${c[1]?'ok':''}"><b>${c[1]?'✓':'·'}</b>${c[0]}</li>`).join('')}</ul>`;
+   if(t.length>=12){const r=AI.classify(t);const why=AI.explain(t,r.cat);const pr=AI.priority(t);const near=F.district?AI.nearby(F.cat||r.cat,F.district):0;
+    h+=`<hr><p class="hint">التصنيف المتوقع</p><div class="aicat">${esc(catName(r.cat))}<span>${Math.min(99,Math.round(r.conf*100))}%</span></div>${why.length?`<p class="hint">اعتمدتُ على الكلمات:</p><div class="chips">${why.map(w=>`<span class="chip k">${esc(w)}</span>`).join('')}</div>`:''}
+    ${pr.why.length?`<div class="note bad">أولوية عالية — مؤشرات حساسة: ${esc(pr.why.join('، '))}</div>`:''}
+    ${near?`<div class="note warn">رصدنا ${cnt(near,'شكوى','g')} مشابهة في حي ${esc(F.district)} خلال 72 ساعة. قد تكون مشكلة جماعية وستُعالج معاً.</div>`:''}`;
+    const ms=AI.missing(F);if(ms.length&&F.step<2)h+=`<hr><p class="hint">تقوية شكواك: اضغط لإضافة جملة وأكملها</p><div class="chips">${ms.map((m,i)=>`<button type="button" class="chip add" data-add="${i}">+ ${esc(m[0])}</button>`).join('')}</div>`;
+    g('ai').innerHTML=h;g('ai').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{F.desc=F.desc.trim()+ms[+b.dataset.add][1];if(F.step!==0){F.step=0;show()}else{g('desc').value=F.desc;aiPanel()}const d=g('desc');d.focus();const p=F.desc.indexOf('…');if(p>-1)d.setSelectionRange(p,p+1)});return}}
+  g('ai').innerHTML=h};
+ const show=()=>{g('stp').innerHTML=STEPS_N.map((s,i)=>`<li class="${i<F.step?'done':i===F.step?'now':''}" ${i===F.step?'aria-current="step"':''}>${s}</li>`).join('');g('es').innerHTML='';
+  g('prev').style.visibility=F.step?'visible':'hidden';g('next').innerHTML=F.step===0?`${ico('spark')}خلّ المساعد يعبّي النموذج`:F.step===3?'إرسال الشكوى':'التالي';
+  const b=g('body'),x=F.ai;
+  if(F.step===0)b.innerHTML=`<h2>الخطوة 1: احكِ لنا المشكلة</h2><label for="desc">وش صار معك؟</label><p class="hint" id="dh">اكتب بلهجتك: مع أي شركة، وش المشكلة، ومن متى، وكم المبلغ إن وُجد، ورقم التذكرة لدى الشركة إن كان عندك.</p><textarea id="desc" aria-describedby="dh cnt" rows="6">${esc(F.desc)}</textarea><div class="row"><span class="hint sp" id="cnt">${F.desc.length} حرف — الحد الأدنى 20</span>${'webkitSpeechRecognition' in window||'SpeechRecognition' in window?`<button type="button" class="btn ghost sm" id="mic" aria-pressed="false">${ico('speak',16)}تحدّث بدل الكتابة</button>`:''}</div>
+   <p class="hint mt1" style="margin-bottom:4px">أو جرّب مثالاً:</p><div class="chips">${EXAMPLES.map((e,i)=>`<button type="button" class="chip add" data-ex="${i}">${esc(e.slice(0,42))}…</button>`).join('')}</div>`;
+  if(F.step===1)b.innerHTML=`<h2>الخطوة 2: راجع ما عبّأه المساعد</h2><div class="note ai">${ico('spark')}<span>عبّأ المساعد الحقول من وصفك. كل حقل مكتوب تحته سبب اختياره، وتقدر تغيّره.</span></div>
+   <div class="aif ${F.by.prov||''}"><label for="prov">مقدم الخدمة</label><select id="prov"><option value="">اختر مقدم الخدمة</option>${PROVIDERS.map(p=>`<option value="${p.id}" ${F.prov===p.id?'selected':''}>${p.name} (${p.kind})</option>`).join('')}</select>${tag('prov',x.prov&&x.prov.why,'لم تذكر اسم الشركة، اخترها من القائمة')}</div>
+   <div class="aif ${F.by.tk||''}"><label for="tk">رقم التذكرة لدى مقدم الخدمة</label><div class="row"><input id="tk" dir="ltr" value="${esc(F.ticket)}" placeholder="TK-482915" style="flex:1"><button type="button" class="btn ghost" id="chk">تحقق</button></div><div id="tkr" aria-live="polite">${F.ticketRes?`<div class="note ${!F.ticketRes.found?'bad':F.ticketRes.status==='محلولة'||F.ticketRes.age<7?'warn':'ok'} mt1">${esc(F.ticketRes.msg)}</div>`:''}</div>
+    <label class="chk"><input type="checkbox" id="ref" ${F.refused?'checked':''}> مقدم الخدمة رفض فتح تذكرة لشكواي</label>${tag('tk',x.ticket?x.ticket.why+'، وتحققنا منها لدى مقدم الخدمة':x.refused&&x.refused.why,'لم نجد رقم تذكرة في وصفك. تجده في رسالة الشركة، مثل TK-482915')}</div>
+   <div class="g2 grid"><div class="aif ${F.by.dist||''}"><label for="dist">الحي (الرياض)</label><select id="dist"><option value="">اختر الحي</option>${DIST.map(d=>`<option ${F.district===d?'selected':''}>${d}</option>`).join('')}</select>${tag('dist',x.district&&x.district.why,'لم تذكر الحي')}</div>
+   <div class="aif ${F.by.cat||''}"><label for="cat">نوع الشكوى</label><select id="cat"><option value="">اختر النوع</option>${CATS.map(c=>`<option value="${c.id}" ${F.cat===c.id?'selected':''}>${c.name}</option>`).join('')}</select>${tag('cat',x.cat&&`${x.cat.why} (ثقة ${Math.round(x.cat.conf*100)}%)`,'')}</div></div>
+   ${x.pri&&x.pri.v==='high'?`<div class="note bad">${ico('spark')}رفع المساعد أولوية شكواك إلى «عالية» (${cnt(PRI.high.d,'يوم')}): ${esc(x.pri.why)}</div>`:''}
+   <details class="mt1"><summary>وصفك كما كتبته</summary><p class="hint">${esc(F.desc)}</p></details>`;
+  if(F.step===2){const hints=AI.docHints(F.cat);b.innerHTML=`<h2>الخطوة 3: المستندات</h2><div class="note ai">${ico('spark')}<span>لشكاوى «${esc(catName(F.cat))}» يفيد إرفاق: <b>${hints.map(esc).join('، ')}</b>.</span></div><label for="fl">أرفق الملفات</label><p class="hint" id="flh">PDF أو صورة، حتى 10 ميغابايت للملف. اختياري، لكنه يسرّع دراسة شكواك.</p><input type="file" id="fl" multiple accept=".pdf,image/*" aria-describedby="flh"><ul id="fls">${F.files.map(f=>`<li>${esc(f.name)}</li>`).join('')}</ul>`}
+  if(F.step===3){const sm=AI.summary({desc:F.desc,cat:F.cat,prov:F.prov,provTicket:F.refused?'':F.ticket});b.innerHTML=`<h2>الخطوة 4: راجع شكواك</h2><div class="note ai">${ico('spark')}<span><b>هكذا سيقرأ الموظف ملخص شكواك:</b><br>${esc(sm)}</span></div><dl class="review"><dt>مقدم الخدمة</dt><dd>${esc(provName(F.prov))}</dd><dt>رقم التذكرة</dt><dd dir="ltr" style="text-align:right">${F.refused?'رفض مقدم الخدمة فتح تذكرة':esc(F.ticket)}</dd><dt>نوع الشكوى</dt><dd>${esc(catName(F.cat))}</dd><dt>الحي</dt><dd>${esc(F.district)}</dd><dt>الوصف</dt><dd>${esc(F.desc)}</dd><dt>المستندات</dt><dd>${F.files.length?F.files.map(f=>esc(f.name)).join('، '):'لا يوجد'}</dd></dl>
+   <label class="chk"><input type="checkbox" id="ok" ${F.ok?'checked':''}> أقر بصحة المعلومات وأوافق على مشاركة شكواي مع مقدم الخدمة لأغراض الدراسة</label>`}
+  bind();aiPanel()};
+ const bind=()=>{[['prov','prov'],['tk','tk'],['ref','tk'],['desc'],['cat','cat'],['dist','dist'],['ok']].forEach(([id,k])=>{const el=g(id);if(el)el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',()=>{sync();if(k){F.by[k]='me';const w=el.closest('.aif');if(w){w.className='aif me';w.querySelector('.why').outerHTML=`<p class="why me">${ico('edit',14)}عدّلتَه بنفسك</p>`}if(id==='tk'||id==='prov')F.ticketRes=null}
+   if(id==='desc')g('cnt').textContent=F.desc.length+' حرف — الحد الأدنى 20';aiPanel()})});
+  document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{F.desc=EXAMPLES[+b.dataset.ex];g('desc').value=F.desc;g('cnt').textContent=F.desc.length+' حرف — الحد الأدنى 20';aiPanel();g('desc').focus()});
+  if(g('mic')){const R=window.SpeechRecognition||window.webkitSpeechRecognition;g('mic').onclick=()=>{const r=new R();r.lang='ar-SA';r.interimResults=false;g('mic').setAttribute('aria-pressed','true');toast('تحدّث الآن…');
+   r.onresult=e=>{F.desc=(F.desc+' '+e.results[0][0].transcript).trim();g('desc').value=F.desc;aiPanel()};r.onend=()=>g('mic')&&g('mic').setAttribute('aria-pressed','false');r.onerror=()=>toast('تعذّر التعرف على الصوت');r.start()}}
+  if(g('chk'))g('chk').onclick=()=>{sync();const r=providerTicketLookup(F.prov,F.ticket);F.ticketRes=r;g('tkr').innerHTML=`<div class="note ${!r.found?'bad':r.status==='محلولة'||r.age<7?'warn':'ok'} mt1">${esc(r.msg)}</div>`;aiPanel()};
+  if(g('fl'))g('fl').onchange=()=>{F.files=readFiles(g('fl'));g('fls').innerHTML=F.files.map(f=>`<li>${esc(f.name)}</li>`).join('');aiPanel()}};
+ const validate=()=>{const e=[];
+  if(F.step===0&&F.desc.trim().length<20)e.push(['desc','اكتب وصفاً للمشكلة (20 حرفاً على الأقل)']);
+  if(F.step===1){if(!F.prov)e.push(['prov','اختر مقدم الخدمة']);if(!F.refused&&!(F.ticketRes&&F.ticketRes.found))e.push(['tk','تحقق من رقم التذكرة لدى مقدم الخدمة، أو حدد أنه رفض فتح تذكرة']);if(!F.district)e.push(['dist','اختر الحي']);if(!F.cat)e.push(['cat','اختر نوع الشكوى'])}
+  if(F.step===3&&!F.ok)e.push(['ok','يجب الموافقة على الإقرار']);
+  document.querySelectorAll('.field-err').forEach(x=>x.classList.remove('field-err'));
+  if(e.length){g('es').innerHTML=`<div class="errsum" role="alert" tabindex="-1"><h2>${e.length===1?'يوجد خطأ واحد يجب تصحيحه':'توجد '+e.length+' أخطاء يجب تصحيحها'}</h2><ul>${e.map(([id,m])=>`<li><a href="#" data-f="${id}">${m}</a></li>`).join('')}</ul></div>`;
+   e.forEach(([id])=>g(id)&&g(id).classList.add('field-err'));g('es').querySelector('.errsum').focus();
+   g('es').querySelectorAll('[data-f]').forEach(a=>a.onclick=ev=>{ev.preventDefault();g(a.dataset.f).focus()});return false}return true};
+ g('prev').onclick=()=>{sync();F.step--;show();g('body').querySelector('h2').scrollIntoView({block:'nearest'})};
+ g('f').onsubmit=ev=>{ev.preventDefault();sync();if(!validate())return;if(F.step===0)fill();if(F.step<3){F.step++;show();const first=g('body').querySelector('h2');first.setAttribute('tabindex','-1');first.focus();return}
+  const c=api.submit(me(),{prov:F.prov,ticket:F.refused?'':F.ticket,refused:F.refused,desc:F.desc.trim(),cat:F.cat,district:F.district,files:F.files});save();
+  modal(`<h2>تم استلام شكواك</h2><p>رقم الشكوى</p><div class="aicat" dir="ltr">${c.no}</div><p>صُنّفت تحت «${esc(catName(c.cat))}» وأولويتها ${PRI[c.pri].n}. المدة المتوقعة للمعالجة حتى <b>${fmtD(slaDue(c))}</b>. ستصلك التحديثات برسالة نصية.</p>${c.incident?'<div class="note warn">رصدنا شكاوى مشابهة في حيّك؛ رُبطت شكواك بحادثة جماعية قيد المعالجة.</div>':''}<div class="row mt1"><a class="btn" href="#c-${c.id}" data-close>متابعة الشكوى</a></div>`)};
+ show()};
+
+V.c=id=>{const c=getC(id);if(!c||c.user!==S.id){$('#main').innerHTML='<div class="card"><h1>الشكوى غير موجودة</h1></div>';return}
+ const reqs=DB.reqs.filter(q=>q.cid===id&&q.target==='beneficiary');const acts=DB.actions.filter(a=>a.cid===id);
+ const canAppeal=c.status==='closed'&&!c.appeal&&c.decision&&(NOW()-c.closed)<DB.settings.appealDays*DAY;
+ $('#main').innerHTML=`<a href="#me" class="hint">→ لوحتي</a><div class="row"><h1 class="sp" dir="ltr" style="text-align:right">${c.no}</h1>${pill(c.status)}<button class="btn ghost sm speak" id="say">${ico('speak',18)}استمع لحالة شكواك</button></div>
+ <div class="card">${tracker(c)}<div class="row mt1"><span>${esc(catName(c.cat))} — ${esc(provName(c.prov))}</span><span class="sp"></span>${!['closed','rejected'].includes(c.status)?`<span class="hint">المدة المتوقعة حتى ${fmtD(slaDue(c))}</span>`:''}</div></div>
+ ${reqs.filter(q=>q.status==='open').map(q=>`<div class="card warnc mt1" role="region" aria-label="طلب إيضاح"><h2>طلب إيضاح من الباحث</h2><p>${esc(q.q)}</p><p class="hint">آخر موعد للرد: ${fmtD(q.due)}</p>
+  <label for="ans-${q.id}">ردك</label><textarea id="ans-${q.id}"></textarea><label for="af-${q.id}">المرفقات</label><input type="file" id="af-${q.id}" multiple><button class="btn mt1" data-ans="${q.id}">إرسال الرد</button></div>`).join('')}
+ ${c.decision?`<div class="card okc mt1"><h2>القرار: ${esc(c.decision.outcome)}</h2><p>${esc(c.decision.rationale)}</p>${acts.length?`<p>الإجراءات المطلوبة من مقدم الخدمة:</p><ul>${acts.map(a=>`<li>${esc(a.text)} — ${a.status==='done'?'<span class="pill ok">نُفّذ</span>':'<span class="pill warn">قيد التنفيذ حتى '+fmtD(a.due)+'</span>'}</li>`).join('')}</ul>`:''}</div>`:''}
+ ${c.status==='closed'&&!c.rating?`<div class="card mt1"><h2>قيّم تجربتك</h2><div class="stars" role="group" aria-label="التقييم من 1 إلى 5">${[1,2,3,4,5].map(i=>`<button data-s="${i}" aria-label="${i} من 5">★</button>`).join('')}</div><label for="rc">ملاحظاتك (اختياري)</label><input id="rc"></div>`:''}
+ ${c.rating?`<p class="mt1">تقييمك: <span aria-label="${c.rating.stars} من 5">${'★'.repeat(c.rating.stars)}${'☆'.repeat(5-c.rating.stars)}</span></p>`:''}
+ ${canAppeal?`<div class="card mt1"><h2>غير راضٍ عن القرار؟</h2><p class="hint">يمكنك تقديم تظلم خلال ${cnt(DB.settings.appealDays,'يوم','g')} من الإغلاق.</p><label for="apr">سبب التظلم</label><textarea id="apr"></textarea><button class="btn warn mt1" id="apb">تقديم تظلم</button></div>`:''}
+ <div class="grid g2 mt1"><div class="card"><h2>تفاصيل الشكوى</h2><p>${esc(c.desc)}</p><p class="hint">الحي: ${esc(c.district)} · تذكرة مقدم الخدمة: ${esc(c.provTicket||'رفض فتح تذكرة')}</p><h3 class="mt">المستندات</h3>${fileList(c.files)}</div>
+ <div class="card"><h2>سجل الشكوى</h2>${timeline(id,false)}</div></div>`;
+ $('#say').onclick=()=>speak(statusSpeech(c));
+ document.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{const q=b.dataset.ans;const t=$('#ans-'+q).value.trim();const fs=readFiles($('#af-'+q));if(!t&&!fs.length)return toast('اكتب الرد أو أرفق مستنداً');api.answer(q,t||'(مرفقات فقط)',fs,me().name);save();toast('تم إرسال ردك إلى الباحث');render()});
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{api.rate(id,+b.dataset.s,$('#rc').value,me().name);save();toast('شكراً لتقييمك');render()});
+ const ab=$('#apb');if(ab)ab.onclick=()=>{const r=$('#apr').value.trim();if(r.length<10)return toast('اكتب سبب التظلم');api.appeal(id,r,me().name);save();toast('تم تقديم التظلم وإحالته للجنة');render()}};
+
+/* ===== views2.js : staff, committee, management, admin views ===== */
+const INTERNAL=['الإدارة العامة لجودة الخدمة','الإدارة العامة للطيف الترددي','الإدارة القانونية','إدارة الالتزام والرقابة'];
+const F={q:'',st:'',cat:'',prov:'',pri:'',risk:false,page:0,sort:'imp',dir:1,per:10};
+const PRW={high:0,med:1,low:2};const DONE=c=>['closed','rejected'].includes(c.status)?1:0;
+const SORTS={imp:['الأهمية (العاجلة ثم الأقرب لانتهاء المدة)',(a,b)=>DONE(a)-DONE(b)||PRW[a.pri]-PRW[b.pri]||slaLeft(a)-slaLeft(b)],due:['الأقرب لانتهاء المدة',(a,b)=>DONE(a)-DONE(b)||slaLeft(a)-slaLeft(b)],
+ new:['الأحدث تقديماً',(a,b)=>b.created-a.created],old:['الأقدم تقديماً',(a,b)=>a.created-b.created],no:['رقم الشكوى',(a,b)=>a.no.localeCompare(b.no)],
+ cat:['التصنيف',(a,b)=>catName(a.cat).localeCompare(catName(b.cat),'ar')],prov:['مقدم الخدمة',(a,b)=>provName(a.prov).localeCompare(provName(b.prov),'ar')],dist:['الحي',(a,b)=>a.district.localeCompare(b.district,'ar')],st:['الحالة',(a,b)=>STEPS.indexOf(a.status)-STEPS.indexOf(b.status)]};
+const pager=(page,pages)=>{if(pages<2)return '';const n=[...new Set([0,page-1,page,page+1,pages-1])].filter(x=>x>=0&&x<pages).sort((a,b)=>a-b);let h='',prev=-1;
+ n.forEach(x=>{if(x-prev>1)h+='<span class="hint">…</span>';h+=`<button class="pg ${x===page?'on':''}" data-pg="${x}" ${x===page?'aria-current="page"':''} aria-label="صفحة ${x+1}">${x+1}</button>`;prev=x});
+ return `<nav class="pager" aria-label="الصفحات"><button class="btn ghost sm" id="pv" ${page?'':'disabled'}>السابق</button>${h}<button class="btn ghost sm" id="nx" ${page<pages-1?'':'disabled'}>التالي</button></nav>`};
+V.inbox=()=>{const r=S.role;let base=DB.complaints;
+ if(r==='researcher')base=base.filter(c=>c.researcher===S.id);
+ const dflt=r==='triage'?['new','triage','reopened']:r==='researcher'?['assigned','study','waiting','reopened']:null;
+ let list=base.filter(c=>(F.st?c.status===F.st:!dflt||dflt.includes(c.status))&&(!F.cat||c.cat===F.cat)&&(!F.prov||c.prov===F.prov)&&(!F.pri||c.pri===F.pri)&&(!F.risk||(!['closed','rejected'].includes(c.status)&&slaLeft(c)<=3))&&(!F.q||(c.no+c.desc+c.district).includes(F.q)));
+ list.sort((a,b)=>SORTS[F.sort][1](a,b)*F.dir);const P=F.per||list.length||1,pages=Math.max(1,Math.ceil(list.length/P));F.page=Math.min(F.page,pages-1);
+ const title=r==='triage'?'قائمة الفرز':r==='researcher'?'الشكاوى المسندة لي':'كل الشكاوى';
+ $('#main').innerHTML=`<div class="row"><h1 class="sp">${title}</h1><span class="hint">${cnt(list.length,'شكوى')}</span></div>${myWork()}
+ <div class="card filters"><input id="fq" placeholder="بحث برقم الشكوى أو الحي أو نص" value="${esc(F.q)}">
+ <select id="fst"><option value="">${dflt?'الحالات الافتراضية للدور':'كل الحالات'}</option>${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${F.st===k?'selected':''}>${v.n}</option>`).join('')}</select>
+ <select id="fcat"><option value="">كل التصنيفات</option>${CATS.map(c=>`<option value="${c.id}" ${F.cat===c.id?'selected':''}>${c.name}</option>`).join('')}</select>
+ <select id="fprov"><option value="">كل مقدمي الخدمة</option>${PROVIDERS.map(p=>`<option value="${p.id}" ${F.prov===p.id?'selected':''}>${p.name}</option>`).join('')}</select>
+ <select id="fpri"><option value="">كل الأولويات</option>${Object.entries(PRI).map(([k,v])=>`<option value="${k}" ${F.pri===k?'selected':''}>${v.n}</option>`).join('')}</select>
+ <label class="chk"><input type="checkbox" id="frisk" ${F.risk?'checked':''}> المعرضة لتجاوز المدة فقط</label></div>
+ <div class="sortbar"><label for="fsort">ترتيب حسب</label><select id="fsort">${Object.entries(SORTS).map(([k,v])=>`<option value="${k}" ${F.sort===k?'selected':''}>${v[0]}</option>`).join('')}</select>
+ <button class="btn ghost sm" id="fdir" aria-label="عكس الترتيب">⇅ عكس الترتيب</button><span class="sp"></span>
+ <label for="fper">عدد الشكاوى في الصفحة</label><select id="fper">${[10,25,50,0].map(n=>`<option value="${n}" ${F.per===n?'selected':''}>${n||'الكل'}</option>`).join('')}</select></div>
+${(r==='triage'||r==='manager')?(()=>{const hc=DB.complaints.filter(c=>['new','triage'].includes(c.status)&&c.aiConf>=.85);return hc.length?`<div class="aibox mt1"><div class="row">${AIB}<span class="sp"></span></div><p class="mt1"><b>${hc.length}</b> شكوى جديدة صنّفها المساعد بثقة 85% فأكثر. يمكنك اعتماد اقتراحاته دفعة واحدة: توجيه كل شكوى لفريقها وإسنادها للباحث الأقل عبئاً. الشكاوى الأقل ثقة تبقى للمراجعة اليدوية.</p><button class="btn" id="bulk">${ico('spark',18)}اعتماد الاقتراحات (${hc.length})</button></div>`:''})():''}
+ <div class="card mt1 scroll"><table class="stack"><thead><tr>${[['no','رقم الشكوى'],['cat','التصنيف'],['prov','مقدم الخدمة'],['dist','الحي'],['st','الحالة'],['imp','الأولوية'],['due','المدة']].map(([k,t])=>`<th aria-sort="${F.sort===k?(F.dir>0?'ascending':'descending'):'none'}"><button class="thsort" data-sort="${k}">${t}<span aria-hidden="true">${F.sort===k?(F.dir>0?' ▾':' ▴'):' ⇅'}</span></button></th>`).join('')}</tr></thead><tbody>
+ ${list.slice(F.page*P,F.page*P+P).map(c=>`<tr class="click" data-id="${c.id}"><td dir="ltr" style="text-align:right;white-space:nowrap"><b>${c.no}</b></td><td>${esc(catName(c.cat))}${c.status==='new'||c.status==='triage'?`<div class="hint">${ico('spark',12)} اقتراح المساعد ${Math.min(99,Math.round(c.aiConf*100))}%</div>`:''}</td><td>${esc(provName(c.prov))}</td><td>${esc(c.district)}${c.incident?' <span class="pill bad">جماعية</span>':''}</td><td>${pill(c.status)}</td><td><span class="pill ${PRI[c.pri].c}">${PRI[c.pri].n}</span></td><td>${slaPill(c)}</td></tr>`).join('')||'<tr><td colspan="7">لا توجد شكاوى مطابقة.</td></tr>'}
+ </tbody></table></div><div class="row mt1"><span class="hint sp">عرض ${list.length?F.page*P+1:0}–${Math.min(list.length,F.page*P+P)} من ${list.length}</span>${pager(F.page,pages)}</div>`;
+ const on=(id,k,ev='onchange',f=x=>x.value)=>{$('#'+id)[ev]=e=>{F[k]=f(e.target);F.page=0;V.inbox();if(id==='fq'){const i=$('#fq');i.focus();i.setSelectionRange(i.value.length,i.value.length)}}};
+ on('fq','q','oninput');on('fst','st');on('fcat','cat');on('fprov','prov');on('fpri','pri');on('frisk','risk','onchange',x=>x.checked);on('fsort','sort');on('fper','per','onchange',x=>+x.value);
+ $('#fdir').onclick=()=>{F.dir*=-1;V.inbox()};
+ document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{if(F.sort===b.dataset.sort)F.dir*=-1;else{F.sort=b.dataset.sort;F.dir=1}F.page=0;V.inbox()});
+ document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{F.page=+b.dataset.pg;V.inbox();scrollTo(0,0)});
+ if($('#bulk'))$('#bulk').onclick=()=>{const hc=DB.complaints.filter(c=>['new','triage'].includes(c.status)&&c.aiConf>=.85);const nm=me().name;
+  hc.forEach(c=>{if(c.status==='new')api.startTriage(c.id,nm);c.cat=c.aiCat;const t=CATS.find(x=>x.id===c.cat).team;api.route(c.id,t,null,nm);const rs=DB.staff.filter(s=>s.role==='researcher'&&s.team===t).map(s=>[s.id,DB.complaints.filter(x=>x.researcher===s.id&&!['closed','rejected'].includes(x.status)).length]).sort((a,b)=>a[1]-b[1]);api.assign(c.id,rs[0][0],nm)});
+  save();toast(`وُجّهت ${cnt(hc.length,'شكوى')} وأُسندت للباحثين`);V.inbox()};
+ if($('#pv')){$('#pv').onclick=()=>{F.page--;V.inbox();scrollTo(0,0)};$('#nx').onclick=()=>{F.page++;V.inbox();scrollTo(0,0)}}
+ document.querySelectorAll('tr[data-id]').forEach(t=>t.onclick=()=>location.hash='case-'+t.dataset.id)};
+
+const why=(t,k='ai')=>t?`<p class="why ${k}">${ico(k==='me'?'edit':'spark',14)}${k==='me'?'عدّلتَه بنفسك':'اقتراح المساعد: '+esc(t)}</p>`:'';
+V.case=id=>{const c=getC(id);if(!c){$('#main').innerHTML='<div class="card">غير موجودة</div>';return}
+ const u=DB.users.find(x=>x.id===c.user);const r=S.role;const reqs=DB.reqs.filter(q=>q.cid===id);const acts=DB.actions.filter(a=>a.cid===id);const inc=DB.incidents.find(i=>i.id===c.incident);
+ const canTriage=['triage','manager'].includes(r)&&['new','triage'].includes(c.status);
+ const canStudy=r==='researcher'&&c.researcher===S.id&&['assigned','study','waiting'].includes(c.status);
+ const canDecide=r==='committee'&&['committee','reopened'].includes(c.status);
+ const canFollow=['committee','manager'].includes(r)&&c.status==='followup';
+ const me_=me().name;const A=AI.staffSuggest(c);const openReqs=reqs.filter(q=>q.status==='open');
+ const reqHtml=q=>`<div class="req"><div class="row"><b>${esc(q.targetName)}</b><span class="sp"></span>${q.status==='open'?`<span class="pill ${q.due<NOW()?'bad':'warn'}">${q.due<NOW()?'متأخر':'بانتظار الرد حتى '+fmtD(q.due)}</span>`:'<span class="pill ok">تم الرد</span>'}</div><p class="pre">${esc(q.q)}</p>${q.answer?`<div class="note ok"><b>الرد:</b> ${esc(q.answer)}</div>`:''}${q.status==='open'&&q.target!=='beneficiary'&&canStudy?`<button class="btn ghost sm" data-sim="${q.id}">محاكاة رد الجهة</button>`:''}</div>`;
+ // the single "what you need to do now" card, pre-filled by the AI with a reason under every field
+ let task='';
+ if(canTriage)task=c.status==='new'?`<div class="card act now"><span class="kicker">المطلوب منك الآن</span><h2>فرز الشكوى</h2><p class="hint">جهّز المساعد التصنيف والأولوية والباحث المناسب. ابدأ الفرز لمراجعتها.</p><button class="btn" id="tr0">بدء الفرز</button></div>`
+  :`<div class="card act now"><span class="kicker">المطلوب منك الآن</span><h2>راجع الفرز ثم وجّه الشكوى</h2>
+  ${c.aiConf<.6?'<div class="note warn">ثقة التصنيف منخفضة؛ تحقق منه قبل التوجيه.</div>':''}${c.userCat&&c.userCat!==c.aiCat?`<div class="note warn">اختار المستفيد «${esc(catName(c.userCat))}» والمساعد يقترح «${esc(catName(c.aiCat))}».</div>`:''}${c.provRefused?'<div class="note warn">أفاد المستفيد بأن مقدم الخدمة رفض فتح تذكرة؛ تحقق من ذلك.</div>':''}
+  <div class="grid g3"><div class="aif ai"><label for="tcat">التصنيف</label><select id="tcat">${CATS.map(x=>`<option value="${x.id}" ${x.id===c.cat?'selected':''}>${x.name}</option>`).join('')}</select>${why(A.cat.why)}</div>
+  <div class="aif ai"><label for="tpri">الأولوية</label><select id="tpri">${Object.entries(PRI).map(([k,v])=>`<option value="${k}" ${k===c.pri?'selected':''}>${v.n} (${cnt(v.d,'يوم')})</option>`).join('')}</select>${why(A.pri.why)}</div>
+  <div class="aif ai"><label for="tres">الباحث</label><select id="tres"></select><span id="tresw">${A.researcher?why(A.researcher.why):''}</span></div></div>
+  <div class="row mt1"><button class="btn" id="tr1">${ico('check')}اعتماد وتوجيه</button><span class="sp"></span><details class="rjbox"><summary>رفض شكلي</summary><div class="row mt1"><select id="rjr" style="width:auto"><option value="">اختر السبب</option><option>لم يسبق التقدم بالشكوى لدى مقدم الخدمة</option><option>لم تنقضِ مهلة مقدم الخدمة</option><option>موضوع الشكوى خارج اختصاص الهيئة</option><option>الشكوى مكررة لشكوى قائمة</option></select><button class="btn ghost" id="rj">رفض</button></div></details></div></div>`;
+ if(canStudy)task=c.status==='assigned'?`<div class="card act now"><span class="kicker">المطلوب منك الآن</span><h2>دراسة الشكوى</h2><p class="hint">جهّز المساعد مسودة طلب الإفادة ونتائج الدراسة والتوصية. ابدأ الدراسة لمراجعتها.</p><button class="btn" id="st0">بدء الدراسة</button></div>`
+  :`<div class="card act now"><span class="kicker">المطلوب منك الآن</span><h2>أكمل الدراسة وارفعها للجنة</h2>
+  <ol class="flow"><li class="${reqs.some(q=>q.answer)?'done':''}"><h3>طلب إفادة <span class="hint">(اختياري)</span></h3>
+   ${openReqs.map(reqHtml).join('')}
+   <details ${reqs.length?'':'open'}><summary>${reqs.length?'إرسال طلب آخر':'إرسال طلب إفادة'}</summary><div class="grid g2"><div><label for="rq-t">الجهة</label><select id="rq-t"><option value="provider">مقدم الخدمة: ${esc(provName(c.prov))}</option>${INTERNAL.map(x=>`<option value="internal:${x}">${x}</option>`).join('')}<option value="beneficiary">المستفيد</option></select></div><div><label for="rq-d">المهلة (أيام)</label><input id="rq-d" type="number" min="1" max="15" value="5"></div></div>
+   <div class="aif ai"><label for="rq-q">نص الطلب</label><textarea id="rq-q" rows="5">${esc(AI.draftRequest(c))}</textarea>${why('صاغه من بيانات الشكوى ونوعها')}</div><div class="row mt1"><button type="button" class="btn ghost sm" id="rq-ai">${ico('spark',16)}أعد الصياغة حسب الجهة</button><span class="sp"></span><button class="btn" id="rq-go">إرسال الطلب</button></div></details></li>
+  <li><h3>النتائج والتوصية</h3><div class="aif ai"><label for="sf">نتائج الدراسة</label><textarea id="sf" rows="4">${esc(c.study?.findings||A.findings.v)}</textarea>${c.study?'':why(A.findings.why)}</div>
+   <div class="aif ai"><label for="sr">التوصية</label><select id="sr">${['إلزام مقدم الخدمة بمعالجة المشكلة وتعويض المستفيد','إلزام مقدم الخدمة بالاسترداد','حفظ الشكوى لعدم ثبوت المخالفة','إحالة لإدارة الالتزام لاتخاذ إجراء نظامي'].map(x=>`<option ${(c.study?.rec||A.rec.v)===x?'selected':''}>${x}</option>`).join('')}</select>${c.study?'':why(A.rec.why)}</div>
+   <div class="row mt1"><button class="btn ghost" id="ss">حفظ الدراسة</button><span class="sp"></span><button class="btn" id="esc">رفع للجنة المختصة</button></div>${openReqs.length?'<p class="hint">لا يمكن الرفع قبل ورود ردود الطلبات المفتوحة.</p>':''}</li></ol></div>`;
+ if(canDecide)task=`<div class="card act now"><span class="kicker">المطلوب منك الآن</span><h2>اعتماد قرار اللجنة</h2>
+  ${c.study?`<div class="note"><b>توصية الباحث:</b> ${esc(c.study.rec)}<br><span class="hint">${esc(c.study.findings)}</span></div>`:''}
+  <div class="aif ai"><label for="dout">القرار</label><select id="dout">${['لصالح المستفيد','لصالح المستفيد جزئياً','حفظ الشكوى لعدم ثبوت المخالفة'].map(x=>`<option ${A.outcome.v===x?'selected':''}>${x}</option>`).join('')}</select>${why(A.outcome.why)}</div>
+  <div class="aif ai"><label for="drat">الأسباب</label><textarea id="drat" rows="4">${esc(A.rationale.v)}</textarea>${why(A.rationale.why)}</div>
+  <div class="aif ai"><span class="lbl">الإجراءات المترتبة</span><div id="acts"></div><button type="button" class="btn ghost sm" id="addA">+ إضافة إجراء</button>${why(A.action.why)}</div>
+  <fieldset class="mt1"><legend>الأعضاء الحاضرون (عضوان على الأقل)</legend><div class="row">${DB.staff.filter(s=>s.role==='committee').map(s=>`<label class="chk"><input type="checkbox" checked value="${esc(s.name)}" class="mem"> ${esc(s.name)}</label>`).join('')}</div></fieldset>
+  <button class="btn mt1" id="dgo">${ico('check')}اعتماد القرار وإخطار الأطراف</button></div>`;
+ const decHtml=c.decision?`<div class="card okc"><h3>القرار: ${esc(c.decision.outcome)}</h3><p>${esc(c.decision.rationale)}</p><p class="hint">${esc((c.decision.members||[]).join('، '))} · ${fmtD(c.decision.ts)}</p>
+  ${acts.map(a=>`<div class="req"><div class="row"><span>${esc(a.text)}</span><span class="sp"></span><span class="hint">${esc(a.resp)} · حتى ${fmtD(a.due)}</span>${a.status==='done'?'<span class="pill ok">نُفّذ</span>':`<span class="pill ${a.due<NOW()?'bad':'warn'}">${a.due<NOW()?'متأخر':'مفتوح'}</span>`}</div>${a.status!=='done'&&canFollow?`<div class="row mt1"><input placeholder="الدليل على التنفيذ" aria-label="الدليل على التنفيذ" id="ev-${a.id}" style="flex:1"><button class="btn sm" data-done="${a.id}">تأكيد التنفيذ</button></div>`:''}</div>`).join('')}</div>`:'';
+ const tabs=[['sum','الشكوى'],['req',`الطلبات والردود (${reqs.length})`],['doc',`المستندات (${c.files.length})`],['log','سجل التدقيق']];
+ $('#main').innerHTML=`<a href="#${r==='committee'?'committee':'inbox'}" class="back">${ico('back',16)}العودة للقائمة</a>
+ <div class="casehead"><div class="row"><h1 class="sp" dir="ltr" style="text-align:right">${c.no}</h1>${pill(c.status)}<span class="pill ${PRI[c.pri].c}">أولوية ${PRI[c.pri].n}</span>${slaPill(c)}</div>
+  <div class="facts"><span><b>مقدم الخدمة</b>${esc(provName(c.prov))}</span><span><b>النوع</b>${esc(catName(c.cat))}</span><span><b>الحي</b>${esc(c.district)}</span><span><b>المستفيد</b>${esc(u.name)}</span><span><b>الموعد النهائي</b>${fmtD(slaDue(c))}</span></div>${tracker(c)}</div>
+ <div class="aisum">${ico('spark')}<div><b>ملخص المساعد:</b> ${esc(AI.summary(c))}${c.priWhy&&c.priWhy.length?` <span class="pill bad">مؤشرات حساسة: ${esc(c.priWhy.join('، '))}</span>`:''}</div></div>
+ ${inc?`<div class="note bad">ضمن حادثة جماعية: ${cnt(inc.members.length,'شكوى')} «${esc(catName(inc.cat))}» في حي ${esc(inc.district)}.</div>`:''}${c.appeal?`<div class="note warn"><b>تظلم المستفيد:</b> ${esc(c.appeal.reason)}</div>`:''}
+ ${task}${decHtml}
+ <div class="card"><div class="tabsline" role="tablist" aria-label="تفاصيل الشكوى">${tabs.map(([k,t],i)=>`<button role="tab" id="tb-${k}" aria-controls="tp-${k}" aria-selected="${i===0}" data-tab="${k}">${t}</button>`).join('')}</div>
+  <div role="tabpanel" id="tp-sum" aria-labelledby="tb-sum"><h3>نص الشكوى كما كتبه المستفيد</h3><p class="hint">الكلمات المظللة اعتمد عليها التصنيف الذكي.</p><p>${highlight(c.desc,AI.explain(c.desc,c.aiCat))}</p>
+   ${A.sim.length?`<h3 class="mt1">حالات سابقة مشابهة</h3><p class="hint">${A.fav} من ${A.sim.length} صدر فيها القرار لصالح المستفيد. للاستئناس فقط، والقرار للجنة.</p>${A.sim.map(([x,sc])=>`<div class="simc"><a href="#case-${x.id}" dir="ltr">${x.no}</a> · تشابه ${Math.round(sc*100)}% · ${esc(provName(x.prov))} · <b>${esc(x.decision.outcome)}</b></div>`).join('')}`:''}
+   ${c.study&&!canStudy&&!canDecide?`<h3 class="mt1">نتائج الدراسة</h3><p>${esc(c.study.findings)}</p><p><b>التوصية:</b> ${esc(c.study.rec)}</p><p class="hint">${esc(c.study.by)} · ${fmtD(c.study.ts)}</p>`:''}
+   <dl class="dl mt1"><dt>الهوية</dt><dd dir="ltr">${esc(u.idno)}</dd><dt>فئة المستفيد</dt><dd>${esc(u.kind)}</dd><dt>رقم التذكرة لدى المشغّل</dt><dd dir="ltr">${esc(c.provTicket||'رفض فتح تذكرة')}</dd><dt>الفريق</dt><dd>${esc(teamName(c.team))}</dd><dt>الباحث</dt><dd>${c.researcher?esc(staffName(c.researcher)):'—'}</dd><dt>تاريخ التقديم</dt><dd>${fmtDT(c.created)}</dd></dl></div>
+  <div role="tabpanel" id="tp-req" aria-labelledby="tb-req" hidden>${reqs.length?reqs.filter(q=>!(canStudy&&q.status==='open')).map(reqHtml).join('')||'<p class="hint">الطلبات المفتوحة معروضة في بطاقة الدراسة أعلاه.</p>':'<p class="hint">لا توجد طلبات.</p>'}</div>
+  <div role="tabpanel" id="tp-doc" aria-labelledby="tb-doc" hidden>${fileList(c.files)}</div>
+  <div role="tabpanel" id="tp-log" aria-labelledby="tb-log" hidden>${timeline(id,true)}</div></div>`;
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>{x.setAttribute('aria-selected',x===b);$('#tp-'+x.dataset.tab).hidden=x!==b})});
+ const g=x=>$('#'+x);const done=m=>{save();toast(m);render()};
+ // mark a field as edited by the employee
+ document.querySelectorAll('.act .aif').forEach(w=>w.querySelectorAll('select,textarea,input').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{w.className='aif me';const p=w.querySelector('.why');if(p)p.outerHTML=why('x','me')})));
+ if(g('tr0'))g('tr0').onclick=()=>{api.startTriage(id,me_);done('بدأ الفرز')};
+ if(g('tres')){const fill=()=>{const t=CATS.find(x=>x.id===g('tcat').value).team;const rs=DB.staff.filter(s=>s.role==='researcher'&&s.team===t).map(s=>[s,DB.complaints.filter(x=>x.researcher===s.id&&!['closed','rejected'].includes(x.status)).length]).sort((a,b)=>a[1]-b[1]);
+   g('tres').innerHTML=rs.map(([s,n])=>`<option value="${s.id}">${s.name} (المفتوحة لديه: ${n})</option>`).join('');g('tresw').innerHTML=rs[0]?why(`الأقل عبئاً في ${teamName(t)}`):''};fill();g('tcat').addEventListener('change',fill);
+  g('tr1').onclick=()=>{const cat=g('tcat').value;c.cat=cat;api.route(id,CATS.find(x=>x.id===cat).team,g('tpri').value,me_);api.assign(id,g('tres').value,me_);done('تم التوجيه والإسناد')};
+  g('rj').onclick=()=>{if(!g('rjr').value)return toast('اختر سبب الرفض');api.reject(id,g('rjr').value,me_);done('تم الرفض الشكلي وإشعار المستفيد')}}
+ if(g('st0'))g('st0').onclick=()=>{api.startStudy(id,me_);done('بدأت الدراسة')};
+ if(g('rq-ai'))g('rq-ai').onclick=()=>{const t=g('rq-t').value;g('rq-q').value=t==='provider'?AI.draftRequest(c):t==='beneficiary'?'نأمل تزويدنا بصورة من المستندات المؤيدة لشكواك (الفاتورة، الرسائل، لقطات الشاشة) وتوضيح تاريخ بداية المشكلة.':`نأمل إفادتنا برأيكم الفني حول الشكوى رقم ${c.no} (${catName(c.cat)}) في حي ${c.district}، وتزويدنا بما لديكم من بيانات ذات صلة.`};
+ if(g('rq-t'))g('rq-t').addEventListener('change',()=>g('rq-ai').click());
+ if(g('rq-go'))g('rq-go').onclick=()=>{const t=g('rq-t').value,q=g('rq-q').value.trim();if(q.length<10)return toast('اكتب نص الطلب');api.requestInfo(id,{target:t.split(':')[0],targetName:t==='provider'?provName(c.prov):t==='beneficiary'?'المستفيد':t.split(':')[1],q,days:+g('rq-d').value||5},me_);done('أُرسل الطلب')};
+ if(g('ss'))g('ss').onclick=()=>{if(g('sf').value.trim().length<10)return toast('اكتب نتائج الدراسة');api.saveStudy(id,{findings:g('sf').value.trim(),rec:g('sr').value},me_);done('حُفظت الدراسة')};
+ if(g('esc'))g('esc').onclick=()=>{if(!c.study)return toast('احفظ نتائج الدراسة أولاً');if(reqs.some(q=>q.status==='open'))return toast('لا يمكن الرفع وهناك طلبات إفادة مفتوحة');api.escalate(id,me_);done('رُفعت الشكوى للجنة')};
+ document.querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>{const q=DB.reqs.find(x=>x.id===b.dataset.sim);api.answer(q.id,q.target==='provider'?'نفيدكم بأنه تم التحقق من الحالة ونقر بوجود الخلل، وقد بدأنا المعالجة. مرفق السجل.':'الرأي الفني: البيانات المتوفرة تؤيد ما ورد في الشكوى.',[{name:'إفادة_'+q.targetName.replace(/\s/g,'_')+'.pdf',size:150000,type:'pdf'}],q.targetName);done('وردت الإفادة (محاكاة)')});
+ if(g('addA')){const add=(t='')=>g('acts').insertAdjacentHTML('beforeend',`<div class="arow grid g2"><input class="a-t" aria-label="الإجراء المطلوب" placeholder="الإجراء المطلوب" value="${esc(t)}"><div class="row"><input class="a-r" aria-label="الجهة المسؤولة" value="${esc(provName(c.prov))}" style="flex:2"><input class="a-d" type="number" min="1" value="7" style="flex:1" aria-label="المهلة بالأيام"></div></div>`);
+  add(A.outcome.v.startsWith('حفظ')?'':A.action.v);g('addA').onclick=()=>add();
+  g('dgo').onclick=()=>{const out=g('dout').value;const actions=out.startsWith('حفظ')?[]:[...document.querySelectorAll('.arow')].map(r=>({text:r.querySelector('.a-t').value.trim(),resp:r.querySelector('.a-r').value.trim(),due:NOW()+(+r.querySelector('.a-d').value||7)*DAY})).filter(a=>a.text);
+   const mem=[...document.querySelectorAll('.mem:checked')].map(x=>x.value);if(mem.length<2)return toast('يلزم حضور عضوين على الأقل لاعتماد القرار');
+   api.decide(id,{outcome:out,rationale:g('drat').value.trim(),members:mem,actions},me_);done('اعتُمد القرار وأُخطر المستفيد ومقدم الخدمة')}}
+ document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const ev=$('#ev-'+b.dataset.done).value.trim();if(!ev)return toast('أدخل الدليل على التنفيذ');api.completeAction(b.dataset.done,ev,me_);done('تم تأكيد التنفيذ')})};
+
+V.committee=()=>{const q=DB.complaints.filter(c=>['committee','reopened'].includes(c.status)).sort((a,b)=>slaLeft(a)-slaLeft(b));
+ const recent=DB.complaints.filter(c=>c.decision).sort((a,b)=>b.decision.ts-a.decision.ts).slice(0,8);
+ $('#main').innerHTML=`<h1>بانتظار قرار اللجنة</h1>${myWork()}<h2 class="mt">الشكاوى</h2><div class="grid g2">${q.map(c=>`<a class="card ccard" href="#case-${c.id}"><div class="row"><b dir="ltr">${c.no}</b>${pill(c.status)}<span class="sp"></span>${slaPill(c)}</div><p>${esc(catName(c.cat))} — ${esc(provName(c.prov))}</p><p class="hint">التوصية: ${esc(c.study?.rec||'—')}</p></a>`).join('')||'<div class="card">لا توجد شكاوى بانتظار القرار.</div>'}</div>
+ <h2 class="mt">أحدث القرارات</h2><div class="card scroll"><table class="stack"><thead><tr><th>الشكوى</th><th>القرار</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>${recent.map(c=>`<tr class="click" data-id="${c.id}"><td dir="ltr" style="text-align:right;white-space:nowrap">${c.no}</td><td>${esc(c.decision.outcome)}</td><td>${fmtD(c.decision.ts)}</td><td>${pill(c.status)}</td></tr>`).join('')}</tbody></table></div>`;
+ document.querySelectorAll('tr[data-id]').forEach(t=>t.onclick=()=>location.hash='case-'+t.dataset.id)};
+
+V.followup=()=>{const open=DB.actions.filter(a=>a.status==='open').sort((a,b)=>a.due-b.due);const late=open.filter(a=>a.due<NOW()).length;
+ $('#main').innerHTML=`<h1>متابعة تنفيذ القرارات</h1><div class="grid g4"><div class="card kpi"><b>${open.length}</b><span>إجراء مفتوح</span></div><div class="card kpi"><b style="color:var(--bad)">${late}</b><span>متأخر عن موعده</span></div><div class="card kpi"><b>${DB.actions.filter(a=>a.status==='done').length}</b><span>نُفّذ</span></div></div>
+ <div class="card mt1 scroll"><table class="stack"><thead><tr><th>الشكوى</th><th>الإجراء</th><th>المسؤول</th><th>الموعد</th><th>الحالة</th></tr></thead><tbody>${open.map(a=>{const c=getC(a.cid);return `<tr class="click" data-id="${c.id}"><td dir="ltr" style="text-align:right;white-space:nowrap">${c.no}</td><td>${esc(a.text)}</td><td>${esc(a.resp)}</td><td>${fmtD(a.due)}</td><td><span class="pill ${a.due<NOW()?'bad':'warn'}">${a.due<NOW()?'متأخر':'مفتوح'}</span></td></tr>`}).join('')||'<tr><td colspan="5">لا توجد إجراءات مفتوحة.</td></tr>'}</tbody></table></div>`;
+ document.querySelectorAll('tr[data-id]').forEach(t=>t.onclick=()=>location.hash='case-'+t.dataset.id)};
+
+/* ---- staff performance (derived from the audit log) ---- */
+function staffStats(sid){const st=DB.staff.find(x=>x.id===sid);const nm=st.name;const since=NOW()-30*DAY;const ev=DB.audit.filter(e=>e.actor===nm);const ev30=ev.filter(e=>e.ts>since);
+ const days=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;const r={st};
+ if(st.role==='researcher'){const mine=DB.complaints.filter(c=>c.researcher===sid);
+  r.active=mine.filter(c=>['assigned','study','waiting'].includes(c.status)).length;r.late=mine.filter(c=>['assigned','study','waiting'].includes(c.status)&&slaLeft(c)<0).length;
+  r.done=ev30.filter(e=>e.action==='رفع للجنة المختصة').length;r.reqs=ev30.filter(e=>e.action==='طلب إفادة').length;
+  r.avg=days(mine.map(c=>{const a=DB.audit.find(e=>e.cid===c.id&&e.action==='إسناد لباحث'),b=DB.audit.find(e=>e.cid===c.id&&e.action==='رفع للجنة المختصة');return a&&b?(b.ts-a.ts)/DAY:null}).filter(x=>x!==null));
+  const cl=mine.filter(c=>c.status==='closed');r.sla=cl.length?cl.filter(c=>(c.closed-c.created)/DAY<=PRI[c.pri].d).length/cl.length:null;r.unit='يوم دراسة'}
+ else if(st.role==='triage'){r.done=ev30.filter(e=>e.action==='إسناد لباحث').length;r.reqs=ev30.filter(e=>e.action==='رفض شكلي').length;r.active=DB.complaints.filter(c=>['new','triage'].includes(c.status)).length;r.late=0;
+  r.avg=days(DB.complaints.map(c=>{const b=DB.audit.find(e=>e.cid===c.id&&e.action==='إسناد لباحث'&&e.actor===nm);return b?(b.ts-c.created)/DAY:null}).filter(x=>x!==null));r.sla=null;r.unit='يوم فرز'}
+ else if(st.role==='committee'){r.done=ev30.filter(e=>e.action==='إصدار القرار').length;r.active=DB.complaints.filter(c=>['committee','reopened'].includes(c.status)).length;r.late=DB.complaints.filter(c=>['committee','reopened'].includes(c.status)&&slaLeft(c)<0).length;r.reqs=0;
+  r.avg=days(ev.filter(e=>e.action==='إصدار القرار').map(e=>{const b=DB.audit.find(x=>x.cid===e.cid&&x.action==='رفع للجنة المختصة');return b?(e.ts-b.ts)/DAY:null}).filter(x=>x!==null));r.sla=null;r.unit='يوم للقرار'}
+ return r}
+function myWork(){if(!['researcher','triage','committee'].includes(S.role))return'';const r=staffStats(S.id);const lbl={researcher:['شكوى رفعتها للجنة','قيد دراستي','طلب إفادة أرسلته'],triage:['شكوى وجّهتها وأسندتها','بانتظار الفرز','رفض شكلي'],committee:['قرار أصدرته','بانتظار القرار','—']}[S.role];
+ return `<section class="card mywork" aria-labelledby="h-mw"><div class="row"><h2 id="h-mw" class="sp" style="font-size:19px;margin:0">إنجازاتي — آخر 30 يوماً</h2>${r.late?`<span class="pill bad">متأخرة: ${r.late}</span>`:'<span class="pill ok">لا توجد شكاوى متأخرة</span>'}</div>
+ <div class="grid g4 mt1">${[[r.done,lbl[0]],[r.active,lbl[1]],[r.avg?r.avg.toFixed(1):'—','متوسط '+r.unit],[S.role==='committee'?(r.late):r.reqs,S.role==='committee'?'تجاوزت المدة':lbl[2]]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div></section>`}
+V.team=()=>{const rows=DB.staff.filter(s=>['researcher','triage','committee'].includes(s.role)).map(s=>staffStats(s.id));const mx=Math.max(1,...rows.map(r=>r.done));
+ const tot=rows.reduce((a,r)=>a+r.done,0);const lateAll=rows.filter(r=>r.st.role==='researcher').reduce((a,r)=>a+r.late,0);const top=rows.filter(r=>r.st.role==='researcher').sort((a,b)=>b.done-a.done)[0];
+ $('#main').innerHTML=`<div class="pagehead"><h1>أداء الفريق</h1><p>آخر 30 يوماً · يُحسب تلقائياً من سجل التدقيق، فكل إجراء منسوب لمن نفّذه</p></div>
+ <div class="grid g4">${[[tot,'إجراء منجز (إسناد، رفع، قرار)'],[rows.reduce((a,r)=>a+r.active,0),'شكوى قيد العمل'],[lateAll,'شكوى متأخرة لدى الباحثين'],[top?esc(top.st.name.split(' ')[0]):'—','الأعلى إنجازاً بين الباحثين']].map(k=>`<div class="card kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
+ <div class="card mt1 scroll"><table class="stack"><thead><tr><th>الموظف</th><th>الدور والفريق</th><th>أنجز</th><th>قيد العمل</th><th>متأخرة</th><th>متوسط المدة</th><th>الالتزام بالمدة</th></tr></thead><tbody>
+ ${rows.sort((a,b)=>b.done-a.done).map(r=>`<tr><td><b>${esc(r.st.name)}</b></td><td>${ROLES[r.st.role].n}${r.st.team?'<div class="hint">'+esc(teamName(r.st.team))+'</div>':''}</td><td><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1;min-width:60px"><i style="width:${r.done/mx*100}%"></i></div><b>${r.done}</b></div></td><td>${r.active}</td><td>${r.late?`<span class="pill bad">${r.late}</span>`:'<span class="pill ok">0</span>'}</td><td>${r.avg?r.avg.toFixed(1)+' '+r.unit:'—'}</td><td>${r.sla===null?'—':Math.round(r.sla*100)+'%'}</td></tr>`).join('')}</tbody></table></div>
+ <p class="hint mt1">«أنجز» للباحث: شكاوى رفعها للجنة بعد الدراسة؛ لموظف الفرز: شكاوى وجّهها وأسندها؛ للجنة: قرارات أصدرها. «الالتزام بالمدة» نسبة شكاوى الباحث المغلقة ضمن مدتها.</p>`};
+/* ===== views3.js : dashboard, radar, admin, audit, notifications, boot ===== */
+V.dash=()=>{const C=DB.complaints;const closed=C.filter(c=>c.status==='closed');const open=C.filter(c=>!['closed','rejected'].includes(c.status));
+ const avg=closed.length?closed.reduce((a,c)=>a+(c.closed-c.created)/DAY,0)/closed.length:0;
+ const inSla=closed.filter(c=>(c.closed-c.created)/DAY<=PRI[c.pri].d).length;const rated=C.filter(c=>c.rating);const sat=rated.length?rated.reduce((a,c)=>a+c.rating.stars,0)/rated.length:0;
+ const late=open.filter(c=>slaLeft(c)<0).length;
+ const prov=PROVIDERS.map(p=>{const pc=C.filter(c=>c.prov===p.id);const dec=pc.filter(c=>c.decision);const cl=pc.filter(c=>c.status==='closed');
+  return{...p,n:pc.length,per:pc.length/(p.subs/1e5),fav:dec.length?dec.filter(c=>c.decision.outcome.startsWith('لصالح')).length/dec.length:0,days:cl.length?cl.reduce((a,c)=>a+(c.closed-c.created)/DAY,0)/cl.length:0}});
+ const mxPer=Math.max(...prov.map(p=>p.per));const worst=prov.slice().sort((a,b)=>b.per-a.per)[0];
+ const cats=CATS.map(c=>({...c,n:C.filter(x=>x.cat===c.id).length}));const mxC=Math.max(...cats.map(c=>c.n));
+ const sts=Object.keys(STATUS).map(k=>[k,C.filter(c=>c.status===k).length]).filter(x=>x[1]);
+ $('#main').innerHTML=`<h1>${esc(worst.name)} الأعلى شكاوى لكل 100 ألف مشترك</h1><p class="hint">آخر 120 يوماً · ${cnt(C.length,'شكوى')} · بيانات افتراضية لأغراض العرض</p>
+ <div class="grid g6">${[[open.length,'شكوى مفتوحة',late+' متأخرة عن المدة'],[avg.toFixed(1),'متوسط أيام المعالجة','للشكاوى المغلقة'],[Math.round(inSla/Math.max(1,closed.length)*100)+'%','الالتزام بمدد المعالجة',inSla+' من '+closed.length],[sat.toFixed(1)+' / 5','رضا المستفيدين',rated.length+' تقييم'],[Math.round(AI.acc*100)+'%','دقة التصنيف الآلي','على '+AI.testN+' نصاً للاختبار'],[DB.incidents.filter(i=>i.status==='open').length,'حوادث جماعية نشطة','من رادار الشكاوى']].map(k=>`<div class="card kpi"><b>${k[0]}</b><span>${k[1]}</span><div class="hint">${k[2]}</div></div>`).join('')}</div>
+ ${(()=>{const w=NOW()-7*DAY,w2=NOW()-14*DAY;const ch=CATS.map(k=>({k,a:C.filter(c=>c.cat===k.id&&c.created>w).length,b:C.filter(c=>c.cat===k.id&&c.created>w2&&c.created<=w).length})).sort((x,y)=>(y.a-y.b)-(x.a-x.b))[0];
+  const risk=open.filter(c=>slaLeft(c)>=0&&slaLeft(c)<=3).length;const low=C.filter(c=>['new','triage'].includes(c.status)&&c.aiConf<.6).length;const incs=DB.incidents.filter(i=>i.status==='open');
+  const L=[`شكاوى «${ch.k.name}» ارتفعت من ${ch.b} إلى ${ch.a} هذا الأسبوع مقارنة بالأسبوع السابق.`,`${worst.name} تسجل ${worst.per.toFixed(1)} شكوى لكل 100 ألف مشترك، أي ${(worst.per/(prov.reduce((a,p)=>a+p.per,0)/prov.length)).toFixed(1)} ضعف متوسط المشغّلين.`,`${cnt(risk,'شكوى')} مفتوحة بقي على موعدها 3 أيام أو أقل، والمتجاوزة للموعد: ${late}.`,incs.length?`حوادث جماعية نشطة (${incs.length}): ${incs.map(i=>esc(catName(i.cat))+' في '+esc(i.district)+' ('+i.members.length+')').join('، ')}.`:'',low?`شكاوى جديدة ثقة تصنيفها أقل من 60% وتحتاج مراجعة يدوية: ${low}.`:''].filter(Boolean);
+  return `<div class="aibox mt1">${AIB}<h2 class="mt1">رؤى هذا الأسبوع</h2><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul><p class="hint">تُولَّد آلياً من بيانات النظام وتتحدث مع كل شكوى.</p></div>`})()}
+ <div class="card mt1"><h2>عدد الشكاوى أسبوعياً</h2><svg id="trend" class="chart" direction="ltr" height="220" role="img" aria-label="منحنى الشكاوى الأسبوعية"></svg></div>
+ <div class="grid g2 mt1"><div class="card"><h2>مؤشر أداء مقدمي الخدمة</h2><table class="stack"><thead><tr><th>مقدم الخدمة</th><th>لكل 100 ألف</th><th>لصالح المستفيد</th><th>أيام المعالجة</th></tr></thead><tbody>
+ ${prov.map(p=>`<tr><td><b>${esc(p.name)}</b><div class="hint">${cnt(p.n,'شكوى')}</div></td><td><div class="bar"><i style="width:${p.per/mxPer*100}%;${p===worst?'background:var(--bad)':''}"></i></div>${p.per.toFixed(2)}</td><td>${Math.round(p.fav*100)}%</td><td>${p.days.toFixed(1)}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><h2>الشكاوى حسب التصنيف</h2>${cats.map(c=>`<div class="mini wide"><span>${esc(c.name)}</span><div class="bar"><i style="width:${c.n/mxC*100}%"></i></div><b>${c.n}</b></div>`).join('')}
+ <h2 class="mt">حسب الحالة</h2>${sts.map(([k,n])=>`<div class="mini wide"><span>${STATUS[k].n}</span><div class="bar"><i style="width:${n/C.length*100}%"></i></div><b>${n}</b></div>`).join('')}</div></div>`;
+ const svg=$('#trend');const W=16;const wk=Array.from({length:W},(_,i)=>{const end=NOW()-(W-1-i)*7*DAY;return{end,n:C.filter(c=>c.created>end-7*DAY&&c.created<=end).length}});
+ const draw=()=>{const w=svg.clientWidth||600,h=220,p=34;const mx=Math.max(...wk.map(x=>x.n))*1.15;const X=i=>w-p-(i/(W-1))*(w-2*p),Y=v=>h-p-(v/mx)*(h-2*p);
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=[0,.5,1].map(f=>`<line x1="${p}" x2="${w-p}" y1="${Y(mx*f/1.15)}" y2="${Y(mx*f/1.15)}" stroke="var(--line)"/><text x="${w-4}" y="${Y(mx*f/1.15)+4}" font-size="11" fill="var(--mute)" text-anchor="end">${Math.round(mx*f/1.15)}</text>`).join('')+
+  `<polyline fill="none" stroke="var(--pri)" stroke-width="3" points="${wk.map((x,i)=>X(i)+','+Y(x.n)).join(' ')}"/>`+wk.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.n)}" r="3.5" fill="var(--pri)"><title>${fmtD(x.end)}: ${x.n}</title></circle>`).join('')+
+  [0,5,10,15].map(i=>`<text x="${X(i)}" y="${h-10}" font-size="11" fill="var(--mute)" text-anchor="middle">${fmtD(wk[i].end)}</text>`).join('')};
+ const ro=new ResizeObserver(draw);ro.observe(svg)};
+
+V.radar=()=>{const since=NOW()-7*DAY;const rec=DB.complaints.filter(c=>c.created>since);
+ const by=DISTRICTS.map(([n,x,y])=>{const l=rec.filter(c=>c.district===n);const top=CATS.map(c=>[c,l.filter(z=>z.cat===c.id).length]).sort((a,b)=>b[1]-a[1])[0];return{n,x,y,k:l.length,top}});
+ const incs=DB.incidents.filter(i=>i.status==='open');
+ $('#main').innerHTML=`<h1>رادار الشكاوى الجماعية</h1><p class="hint">آخر 7 أيام · يرصد النظام ${cnt(DB.settings.clusterN,'شكوى','g')} فأكثر من التصنيف نفسه في الحي نفسه خلال ${cnt(DB.settings.clusterHours,'ساعة','g')} ويجمعها في حادثة واحدة. مواقع الأحياء تقريبية.</p>
+ <div class="radargrid"><div class="card"><svg viewBox="0 0 100 100" class="map" direction="ltr" role="img" aria-label="خريطة تقريبية لأحياء الرياض">
+ <path d="M8 30 Q20 4 52 2 Q90 6 94 40 Q96 80 70 94 Q40 100 20 84 Q4 64 8 30Z" fill="var(--pri2)" stroke="var(--line)" stroke-width=".5"/>
+ ${by.map(d=>{const inc=incs.find(i=>i.district===d.n);const r=d.k?1+Math.sqrt(d.k)*1.05:.8;return `<g><circle cx="${d.x}" cy="${d.y}" r="${r}" fill="${inc?'var(--bad)':'var(--pri)'}" fill-opacity="${d.k?.75:.25}">${inc?`<animate attributeName="r" values="${r};${r+1.5};${r}" dur="2s" repeatCount="indefinite"/>`:''}</circle><text x="${d.x}" y="${d.y+r+2.6}" font-size="2.4" text-anchor="middle" fill="var(--ink)">${d.n}${d.k?' ('+d.k+')':''}</text></g>`}).join('')}</svg></div>
+ <div class="grid">${incs.map(i=>`<div class="card incc"><div class="row"><span class="pill bad">حادثة نشطة</span><span class="sp"></span><span class="hint">${fmtDT(i.ts)}</span></div><h3>${esc(catName(i.cat))} — حي ${esc(i.district)}</h3><p><b>${i.members.length}</b> شكوى مرتبطة · ${esc(provName(i.prov))}</p>
+  <div class="row">${i.provReq?'<span class="pill ok">طُلبت إفادة موحدة</span>':`<button class="btn sm" data-pr="${i.id}">طلب إفادة موحدة من المشغّل</button>`}${i.notified?'<span class="pill ok">أُبلغ المتضررون</span>':`<button class="btn ghost sm" data-nt="${i.id}">إبلاغ جميع المتضررين</button>`}</div></div>`).join('')||'<div class="card">لا توجد حوادث نشطة.</div>'}
+ <div class="card"><h3>الأحياء الأكثر شكاوى هذا الأسبوع</h3>${by.filter(d=>d.k).sort((a,b)=>b.k-a.k).slice(0,6).map(d=>`<div class="mini wide"><span>${d.n}</span><div class="bar"><i style="width:${d.k/Math.max(...by.map(z=>z.k))*100}%"></i></div><b>${d.k}</b></div>`).join('')}</div></div></div>`;
+ document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const i=DB.incidents.find(x=>x.id===b.dataset.pr);i.provReq=true;audit(i.members[0],me().name,'طلب إفادة موحدة للحادثة',`${provName(i.prov)} — ${cnt(i.members.length,'شكوى')}`);notify('prov:'+i.prov,`طلب إفادة موحدة عن انقطاع في حي ${i.district}`,i.members[0]);save();toast('أُرسل طلب واحد يغطي جميع الشكاوى المرتبطة');V.radar()});
+ document.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>{const i=DB.incidents.find(x=>x.id===b.dataset.nt);i.notified=true;i.members.forEach(m=>{const c=getC(m);notify(c.user,`نعلم بوجود مشكلة ${catName(i.cat)} في حي ${i.district} ونعمل مع ${provName(i.prov)} على معالجتها. شكواك ${c.no} مرتبطة بهذه الحادثة.`,m)});audit(i.members[0],me().name,'إبلاغ المتضررين من الحادثة',i.members.length+' مستفيد');save();toast(`أُبلغ ${i.members.length} مستفيدين`);V.radar()})};
+
+V.admin=()=>{const s=DB.settings;const roles=Object.keys(ROLES);
+ $('#main').innerHTML=`<h1>المستخدمون والصلاحيات</h1>
+ <div class="card scroll"><h2>مصفوفة الصلاحيات حسب الدور</h2><table><thead><tr><th>الصلاحية</th>${roles.map(r=>`<th>${ROLES[r].n}</th>`).join('')}</tr></thead><tbody>${PERM_ACTIONS.map(([a,rs])=>`<tr><td>${a}</td>${roles.map(r=>`<td>${rs.split(',').includes(r)?'<span class="pill ok">✓</span>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="grid g2 mt1"><div class="card"><h2>موظفو الإدارة</h2><table class="stack"><thead><tr><th>الاسم</th><th>الدور</th><th>الفريق</th></tr></thead><tbody>${DB.staff.map(x=>`<tr><td>${esc(x.name)}</td><td><select data-role="${x.id}" aria-label="دور ${esc(x.name)}">${roles.filter(r=>r!=='beneficiary').map(r=>`<option value="${r}" ${x.role===r?'selected':''}>${ROLES[r].n}</option>`).join('')}</select></td><td>${esc(teamName(x.team))}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><h2>قواعد التوجيه</h2><table><thead><tr><th>التصنيف</th><th>الفريق</th></tr></thead><tbody>${CATS.map(c=>`<tr><td>${c.name}</td><td>${teamName(c.team)}</td></tr>`).join('')}</tbody></table>
+ <h2 class="mt">الإعدادات التشغيلية</h2><form id="sf" class="grid g2">${[['high','مدة المعالجة — أولوية عالية (يوم)',s.sla.high],['med','مدة المعالجة — أولوية متوسطة (يوم)',s.sla.med],['low','مدة المعالجة — أولوية منخفضة (يوم)',s.sla.low],['providerGraceDays','مهلة مقدم الخدمة قبل التصعيد (يوم)',s.providerGraceDays],['appealDays','مدة التظلم بعد الإغلاق (يوم)',s.appealDays],['clusterN','حد الرادار (عدد الشكاوى)',s.clusterN]].map(([k,l,v])=>`<div><label for="s-${k}">${l}</label><input id="s-${k}" type="number" min="1" value="${v}"></div>`).join('')}<div><button class="btn mt1">حفظ الإعدادات</button></div></form></div></div>
+ <div class="card mt1"><h2>المستفيدون المسجلون</h2><p>${DB.users.length} مستفيد · ${DB.users.filter(u=>u.kind==='مواطن').length} مواطن · ${DB.users.filter(u=>u.kind==='مقيم').length} مقيم · ${DB.users.filter(u=>u.kind==='زائر').length} زائر</p>
+ <div class="row"><button class="btn ghost" id="reset">إعادة ضبط البيانات التجريبية</button></div></div>`;
+ document.querySelectorAll('[data-role]').forEach(x=>x.onchange=()=>{const st=DB.staff.find(z=>z.id===x.dataset.role);audit('-',me().name,'تغيير دور مستخدم',`${st.name}: ${ROLES[st.role].n} ← ${ROLES[x.value].n}`);st.role=x.value;save();toast('تم تحديث الدور')});
+ $('#sf').onsubmit=e=>{e.preventDefault();const v=k=>Math.max(1,+$('#s-'+k).value||1);s.sla={high:v('high'),med:v('med'),low:v('low')};s.providerGraceDays=v('providerGraceDays');s.appealDays=v('appealDays');s.clusterN=v('clusterN');applySettings();audit('-',me().name,'تعديل الإعدادات التشغيلية',JSON.stringify(s.sla));save();toast('حُفظت الإعدادات')};
+ $('#reset').onclick=()=>modal(`<h2>إعادة ضبط البيانات؟</h2><p>ستُحذف كل التغييرات التي أجريتها وتُستعاد البيانات الافتراضية.</p><div class="row"><button class="btn warn" id="rsOk">إعادة الضبط</button><button class="btn ghost" data-close>إلغاء</button></div>`)||($('#rsOk').onclick=()=>{seed();applySettings();closeModal();toast('أُعيد ضبط البيانات');render()})};
+
+let TAMPER=null;
+V.audit=()=>{const v=verifyChain();const last=DB.audit.slice(-60).reverse();
+ $('#main').innerHTML=`<h1>سجل التدقيق</h1><p>كل إجراء في النظام يُختم ببصمة SHA-256 محسوبة من محتواه ومن بصمة الإجراء الذي قبله، فأي تعديل لاحق على أي سجل يكسر السلسلة ويُكشف فوراً.</p>
+ <div class="card ${v.ok?'okc':'badc'}"><div class="row"><h2 class="sp">${v.ok?`السلسلة سليمة — ${v.n} سجلاً متحققاً منه`:`تم اكتشاف تلاعب في السجل رقم ${v.at}`}</h2><button class="btn" id="vf">إعادة التحقق</button>${TAMPER?`<button class="btn ghost" id="rs">استعادة السجل الأصلي</button>`:`<button class="btn warn" id="tp">محاكاة تلاعب</button>`}</div></div>
+ <div class="card mt1 scroll"><table class="stack"><thead><tr><th>#</th><th>الوقت</th><th>المنفذ</th><th>الإجراء</th><th>الشكوى</th><th>البصمة</th></tr></thead><tbody>${last.map(e=>`<tr><td>${e.id}</td><td>${fmtDT(e.ts)}</td><td>${esc(e.actor)}</td><td>${esc(e.action)}<div class="hint">${esc(e.details.slice(0,90))}</div></td><td dir="ltr" style="text-align:right">${esc((getC(e.cid)||{}).no||'—')}</td><td><code>${e.hash.slice(0,16)}…</code></td></tr>`).join('')}</tbody></table></div>`;
+ $('#vf').onclick=()=>{V.audit();toast('تم التحقق من السلسلة كاملة')};
+ if($('#tp'))$('#tp').onclick=()=>{const e=DB.audit[Math.floor(DB.audit.length*.6)];TAMPER={id:e.id,d:e.details};e.details=e.details+' (معدّل)';V.audit()};
+ if($('#rs'))$('#rs').onclick=()=>{DB.audit[TAMPER.id-1].details=TAMPER.d;TAMPER=null;V.audit()}};
+
+$('#bell').onclick=()=>{const l=myNotifs().slice().sort((a,b)=>b.ts-a.ts).slice(0,30);modal(`<div class="row"><h2 class="sp">الإشعارات</h2><button class="btn ghost sm" data-close>إغلاق</button></div>${l.map(n=>`<div class="req ${n.read?'':'unread'}"><p>${esc(n.msg)}</p><div class="hint">${fmtDT(n.ts)} · ${esc(n.channel)}</div></div>`).join('')||'<p>لا توجد إشعارات.</p>'}`);l.forEach(n=>n.read=true);save();renderNav((location.hash||'#').slice(1))};
+
+function applySettings(){const s=DB.settings.sla;PRI.high.d=s.high;PRI.med.d=s.med;PRI.low.d=s.low}
+{AI.train();if(!load()||!DB.v)seed();applySettings();applyA11y();applyTheme();
+ let p='guest';try{p=sessionStorage.getItem('mueen-persona')||'guest'}catch(e){}if(p!=='guest'&&!DB.users.concat(DB.staff).some(x=>x.id===p))p='guest';
+ setPersona(p,false);
+ window.T={get DB(){return DB},AI,verifyChain,STATUS,api,getC,slaLeft,setPersona,PRI,providerTicketLookup,slaDue,seed}}
+
+}
+</script>
+</body>
+</html>
